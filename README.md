@@ -2,8 +2,9 @@
 
 **Extension officielle de [Quark](https://github.com/Matheotaku4/Quark).** Un
 seul fichier JSON, sans code exécutable, qui réactive la recherche sur les sept
-sites fournis avec Quark : GameBounty, AnkerGames, AstralGames, Kryoto,
-Online-Fix, ZeiGames et scene.cat.
+sites fournis avec Quark et ajoute **Arkona** via le driver `json` :
+GameBounty, AnkerGames, AstralGames, Kryoto, Online-Fix, scene.cat, Arkona et
+ZeiGames.
 
 <p>
   <a href="https://matheotaku4.github.io/Quark/">Site de Quark</a> ·
@@ -12,7 +13,7 @@ Online-Fix, ZeiGames et scene.cat.
   <a href="https://matheotaku4.github.io/Quark-sites-extension/">Page de l'extension</a>
 </p>
 
-`MIT` · `schemaVersion 1` · `7 sites` · `0 code exécuté`
+`MIT` · `schemaVersion 1` · `8 sites` · `0 code exécuté`
 
 ---
 
@@ -20,7 +21,8 @@ Online-Fix, ZeiGames et scene.cat.
 
 Depuis Quark 2.1, la recherche de sites est **désactivée par défaut** : Quark ne
 contacte aucun site de téléchargement tant qu'aucune extension n'est installée.
-Ce dépôt fournit le manifeste qui réactive les sept adaptateurs historiques.
+Ce dépôt fournit le manifeste qui réactive les sept adaptateurs historiques et
+ajoute Arkona avec le driver générique `json`.
 Quark ne lit que du JSON ; la page GitHub Pages de ce dépôt n'est qu'une
 documentation et n'est jamais chargée par l'application.
 
@@ -50,13 +52,13 @@ envoyée et aucune requête réseau n'est faite.
 
 3. Redémarre Quark. Ouvre une fiche de jeu puis le bouton des sites de
    téléchargement : les résultats sont groupés sous GameBounty, AnkerGames,
-   AstralGames, Kryoto, Online-Fix, ZeiGames et scene.cat.
+   AstralGames, Kryoto, Online-Fix, scene.cat, Arkona et ZeiGames.
 
 Quark met le manifeste en cache dans `~/.config/quark/extensions.json`. Pour
 forcer une relecture, supprime ce fichier puis redémarre Quark. Pour désactiver
 l'extension, retire l'URL de `settings.extension_sources` et redémarre.
 
-## Les sept sites
+## Les huit sites
 
 | Identifiant | Site | Hôte | Driver |
 | --- | --- | --- | --- |
@@ -65,10 +67,22 @@ l'extension, retire l'URL de `settings.extension_sources` et redémarre.
 | `astralgames` | AstralGames | `astralgames.net` | `astralgames` |
 | `kryoto` | Kryoto | `kryo.to` | `kryoto` |
 | `onlinefix` | Online-Fix | `online-fix.me` | `onlinefix` |
-| `zeigames` | ZeiGames | `zeigames.com` | `zeigames` |
 | `scenecat` | scene.cat | `scene.cat` | `scenecat` |
+| `arkona` | Arkona | `arkona.dev` | `json` |
+| `zeigames` | ZeiGames | `zeigames.com` | `zeigames` |
 
-Les identifiants de drivers sont imposés par Quark : ne les renomme pas.
+Les identifiants des sept adaptateurs intégrés sont imposés par Quark : ne les
+renomme pas. `arkona` utilise le driver générique `json` et peut être modifié
+sans toucher au code de Quark.
+
+### Arkona
+
+Arkona expose une API JSON publique. L'entrée interroge
+`https://arkona.dev/api/v1/releases?q={query}&limit=20`, lit le tableau
+`releases`, affiche `name` comme titre, `source` et `group` comme détail, et
+ouvre `https://arkona.dev/release/{name}`. La limite est fixée à 20 pour laisser
+passer les résultats exacts que la recherche du site classe parfois après des
+correspondances partielles.
 
 ## Contenu du dépôt
 
@@ -89,8 +103,8 @@ Les identifiants de drivers sont imposés par Quark : ne les renomme pas.
   "schemaVersion": 1,
   "id": "quark-sites",
   "name": "Sites Quark",
-  "version": "1.0.0",
-  "description": "Les sept sites de recherche fournis avec Quark.",
+  "version": "1.1.0",
+  "description": "Huit sites de recherche pour Quark : les sept adaptateurs d'origine et Arkona.",
   "homepage": "https://github.com/Matheotaku4/Quark",
   "sites": [
     {
@@ -159,12 +173,18 @@ et conserve les entrées existantes. Exemple de driver HTML :
 
 Un manifeste est rejeté en entier si un seul site est invalide.
 
+Les sites dont la recherche s'exécute entièrement dans le navigateur, sans API
+JSON ni résultats rendus côté serveur, ne peuvent pas être ajoutés avec ces deux
+drivers : un manifeste data-only ne peut pas exécuter leur JavaScript. Il faut
+alors un driver dédié dans Quark.
+
 ## Sécurité et limites
 
 - HTTPS obligatoire, hôte public uniquement (`localhost`, adresses privées et
   `127.0.0.1` interdits).
 - Aucun cookie, aucun `Authorization`, aucun code exécuté.
-- 256 Kio maximum, 64 sites maximum, 8 résultats par site par défaut.
+- 256 Kio maximum, 64 sites maximum, 8 résultats par site par défaut (20 pour
+  Arkona).
 - Le réseau n'est utilisé que pour charger un manifeste absent du cache et lors
   d'une recherche demandée.
 - Aucun code exécutable dans le dépôt : ni JavaScript, ni script shell, ni

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sites Quark — extension de recherche pour Quark</title>
-<meta name="description" content="Réactive la recherche multi-sites de Quark avec un seul fichier JSON : GameBounty, AnkerGames, AstralGames, Kryoto, Online-Fix, ZeiGames et scene.cat. Aucun code exécuté.">
+<meta name="description" content="Réactive la recherche multi-sites de Quark avec un seul fichier JSON : GameBounty, AnkerGames, AstralGames, Kryoto, Online-Fix, scene.cat, Arkona et ZeiGames. Aucun code exécuté.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://matheotaku4.github.io/Quark-sites-extension/">
 <meta property="og:title" content="Sites Quark — extension de recherche pour Quark">
-<meta property="og:description" content="Un fichier JSON pour rendre à Quark ses sept sites de recherche. Aucun code, aucune télémétrie.">
+<meta property="og:description" content="Un fichier JSON pour rendre à Quark ses huit sites de recherche. Aucun code, aucune télémétrie.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://matheotaku4.github.io/Quark-sites-extension/">
 <meta property="og:image" content="https://matheotaku4.github.io/Quark-sites-extension/assets/site-search-fr.png">
@@ -148,7 +148,7 @@ footer nav{gap:1rem}
       <div class="i18n-fr" lang="fr">
         <p class="eyebrow">Extension officielle · Quark · JSON</p>
         <h1>La recherche de sites. <span>En une extension.</span></h1>
-        <p class="lead">Réactive les sept sites de recherche de Quark avec un seul fichier JSON. Aucun code, aucun compte, aucune télémétrie : Quark lit le manifeste et s'arrête là.</p>
+        <p class="lead">Réactive les huit sites de recherche de Quark avec un seul fichier JSON. Aucun code, aucun compte, aucune télémétrie : Quark lit le manifeste et s'arrête là.</p>
         <div class="cta">
           <a class="btn p" href="#how">Installer dans Quark</a>
           <a class="btn" href="https://matheotaku4.github.io/Quark/">Découvrir Quark ↗</a>
@@ -158,7 +158,7 @@ footer nav{gap:1rem}
       <div class="i18n-en" lang="en">
         <p class="eyebrow">Official extension · Quark · JSON</p>
         <h1>Site search. <span>As one extension.</span></h1>
-        <p class="lead">Restore Quark's seven search sites with a single JSON file. No code, no account, no telemetry: Quark reads the manifest and nothing else.</p>
+        <p class="lead">Restore Quark's eight search sites with a single JSON file. No code, no account, no telemetry: Quark reads the manifest and nothing else.</p>
         <div class="cta">
           <a class="btn p" href="#how">Install in Quark</a>
           <a class="btn" href="https://matheotaku4.github.io/Quark/">Discover Quark ↗</a>
@@ -173,7 +173,7 @@ footer nav{gap:1rem}
     </div>
 
     <div class="facts">
-      <div><b>7</b><span class="label"><span class="i18n-fr" lang="fr">sites de recherche</span><span class="i18n-en" lang="en">search sites</span></span></div>
+      <div><b>8</b><span class="label"><span class="i18n-fr" lang="fr">sites de recherche</span><span class="i18n-en" lang="en">search sites</span></span></div>
       <div><b>3</b><span class="label"><span class="i18n-fr" lang="fr">types de drivers</span><span class="i18n-en" lang="en">driver types</span></span></div>
       <div><b>1</b><span class="label"><span class="i18n-fr" lang="fr">fichier à installer</span><span class="i18n-en" lang="en">file to install</span></span></div>
       <div><b>0</b><span class="label"><span class="i18n-fr" lang="fr">code exécuté</span><span class="i18n-en" lang="en">code executed</span></span></div>
@@ -208,7 +208,7 @@ footer nav{gap:1rem}
           <div class="step">
             <span class="num">3</span>
             <h3>Redémarre Quark</h3>
-            <p>Ouvre une fiche de jeu puis les sites de téléchargement : les sept résultats apparaissent, groupés par site.</p>
+            <p>Ouvre une fiche de jeu puis les sites de téléchargement : les résultats apparaissent, groupés par site.</p>
             <pre><code># cache local
 ~/.config/quark/extensions.json</code></pre>
           </div>
@@ -243,7 +243,7 @@ footer nav{gap:1rem}
           <div class="step">
             <span class="num">3</span>
             <h3>Restart Quark</h3>
-            <p>Open a game page and the download-sites button: the seven results appear, grouped by site.</p>
+            <p>Open a game page and the download-sites button: the results appear, grouped by site.</p>
             <pre><code># local cache
 ~/.config/quark/extensions.json</code></pre>
           </div>
@@ -255,16 +255,16 @@ footer nav{gap:1rem}
     <section id="sites">
       <div class="i18n-fr" lang="fr">
         <div class="head">
-          <p class="eyebrow">Les sept sites</p>
+          <p class="eyebrow">Les huit sites</p>
           <h2>Tout ce que Quark fournissait, réuni.</h2>
-          <p>Chaque entrée utilise un driver intégré. Les identifiants sont imposés par Quark : ne les renomme pas.</p>
+          <p>Chaque entrée utilise un driver intégré ou le driver générique <code>json</code>. Les identifiants des adaptateurs intégrés sont imposés par Quark : ne les renomme pas.</p>
         </div>
       </div>
       <div class="i18n-en" lang="en">
         <div class="head">
-          <p class="eyebrow">The seven sites</p>
+          <p class="eyebrow">The eight sites</p>
           <h2>Everything Quark used to ship, together.</h2>
-          <p>Each entry uses a built-in driver. Quark fixes the identifiers: do not rename them.</p>
+          <p>Each entry uses a built-in driver or the generic <code>json</code> driver. Quark fixes the built-in identifiers: do not rename them.</p>
         </div>
       </div>
       <div class="sites">
@@ -273,8 +273,9 @@ footer nav{gap:1rem}
         <div class="site"><b>AstralGames</b><span>astralgames.net</span><em>astralgames</em></div>
         <div class="site"><b>Kryoto</b><span>kryo.to</span><em>kryoto</em></div>
         <div class="site"><b>Online-Fix</b><span>online-fix.me</span><em>onlinefix</em></div>
-        <div class="site"><b>ZeiGames</b><span>zeigames.com</span><em>zeigames</em></div>
         <div class="site"><b>scene.cat</b><span>scene.cat</span><em>scenecat</em></div>
+        <div class="site"><b>Arkona</b><span>arkona.dev</span><em>json</em></div>
+        <div class="site"><b>ZeiGames</b><span>zeigames.com</span><em>zeigames</em></div>
       </div>
     </section>
 
@@ -327,7 +328,7 @@ footer nav{gap:1rem}
   "schemaVersion": 1,
   "id": "quark-sites",
   "name": "Sites Quark",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "homepage": "https://github.com/Matheotaku4/Quark",
   "sites": [
     {
@@ -352,7 +353,7 @@ footer nav{gap:1rem}
         </div>
         <div class="grid3">
           <div class="card"><h3>Intégrés</h3><p><code>gamebounty</code> · <code>ankergames</code> · <code>astralgames</code> · <code>kryoto</code> · <code>onlinefix</code> · <code>zeigames</code> · <code>scenecat</code>. Aucune configuration supplémentaire.</p></div>
-          <div class="card"><h3>json</h3><p>Pour une API JSON. <code>list</code>, <code>title</code>, <code>cover</code> sont des chemins à points ; <code>{slug}</code> reprend le champ correspondant.</p></div>
+          <div class="card"><h3>json</h3><p>Pour une API JSON. <code>list</code>, <code>title</code>, <code>cover</code> sont des chemins à points ; <code>{slug}</code> reprend le champ correspondant. C'est le driver d'Arkona.</p></div>
           <div class="card"><h3>html</h3><p>Pour une page HTML. Chaque champ accepte <code>selector</code>, <code>attr</code>, <code>template</code>, <code>stripPrefix</code> et <code>stripSuffix</code>.</p></div>
         </div>
       </div>
@@ -363,7 +364,7 @@ footer nav{gap:1rem}
         </div>
         <div class="grid3">
           <div class="card"><h3>Built-in</h3><p><code>gamebounty</code> · <code>ankergames</code> · <code>astralgames</code> · <code>kryoto</code> · <code>onlinefix</code> · <code>zeigames</code> · <code>scenecat</code>. No extra configuration.</p></div>
-          <div class="card"><h3>json</h3><p>For a JSON API. <code>list</code>, <code>title</code> and <code>cover</code> are dot paths; <code>{slug}</code> is replaced by the matching field.</p></div>
+          <div class="card"><h3>json</h3><p>For a JSON API. <code>list</code>, <code>title</code> and <code>cover</code> are dot paths; <code>{slug}</code> is replaced by the matching field. This is Arkona's driver.</p></div>
           <div class="card"><h3>html</h3><p>For an HTML page. Each field accepts <code>selector</code>, <code>attr</code>, <code>template</code>, <code>stripPrefix</code> and <code>stripSuffix</code>.</p></div>
         </div>
       </div>
