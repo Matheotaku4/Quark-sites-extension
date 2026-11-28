@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "quark-sites",
   "name": "Sites Quark",
-  "version": "1.0.0",
-  "description": "Les sept sites de recherche fournis avec Quark.",
+  "version": "1.1.0",
+  "description": "Huit sites de recherche pour Quark : les sept adaptateurs d'origine et Arkona.",
   "homepage": "https://github.com/Matheotaku4/Quark",
   "sites": [
     {
@@ -42,18 +42,43 @@
       "driver": "onlinefix"
     },
     {
-      "id": "zeigames",
-      "label": "ZeiGames",
-      "host": "zeigames.com",
-      "searchUrl": "https://zeigames.com/search/?q={query}",
-      "driver": "zeigames"
-    },
-    {
       "id": "scenecat",
       "label": "scene.cat",
       "host": "scene.cat",
       "searchUrl": "https://scene.cat/?q={query}",
       "driver": "scenecat"
+    },
+    {
+      "id": "arkona",
+      "label": "Arkona",
+      "host": "arkona.dev",
+      "searchUrl": "https://arkona.dev/?q={query}",
+      "driver": "json",
+      "request": {
+        "method": "GET",
+        "url": "https://arkona.dev/api/v1/releases?q={query}&limit=20",
+        "headers": {
+          "Accept": "application/json"
+        }
+      },
+      "list": "releases",
+      "title": "name",
+      "url": "https://arkona.dev/release/{name}",
+      "detail": [
+        "{source}",
+        "{group}"
+      ],
+      "cover": [
+        "cover_url"
+      ],
+      "limit": 20
+    },
+    {
+      "id": "zeigames",
+      "label": "ZeiGames",
+      "host": "zeigames.com",
+      "searchUrl": "https://zeigames.com/search/?q={query}",
+      "driver": "zeigames"
     }
   ]
 }
