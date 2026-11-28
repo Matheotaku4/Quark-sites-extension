@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sites Quark — extension de recherche pour Quark</title>
+<meta name="description" content="Réactive la recherche multi-sites de Quark avec un seul fichier JSON : GameBounty, AnkerGames, AstralGames, Kryoto, Online-Fix, ZeiGames et scene.cat. Aucun code exécuté.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://matheotaku4.github.io/Quark-sites-extension/">
+<meta property="og:title" content="Sites Quark — extension de recherche pour Quark">
+<meta property="og:description" content="Un fichier JSON pour rendre à Quark ses sept sites de recherche. Aucun code, aucune télémétrie.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matheotaku4.github.io/Quark-sites-extension/">
+<meta property="og:image" content="https://matheotaku4.github.io/Quark-sites-extension/assets/site-search-fr.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/quark.png">
+<style>
+@font-face{font-family:Archivo;src:url(assets/Archivo-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Archivo;src:url(assets/Archivo-Medium.ttf) format("truetype");font-weight:500 600;font-display:swap}
+@font-face{font-family:Archivo;src:url(assets/Archivo-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--bg:#000;--s1:#0b0b0b;--s2:#141414;--line:#262626;--text:#f5f5f5;--muted:#a8a8a8;--accent:#2e9bff;--on:#001a33;--r:16px;--max:1120px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60rem 30rem at 75% -5%,color-mix(in srgb,var(--accent) 16%,transparent),transparent)}
+img{display:block;max-width:100%;height:auto}a{color:inherit}
+code,pre,kbd{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.5rem}
+.skip{position:absolute;left:-999px;top:.5rem;background:var(--accent);color:var(--on);padding:.5rem 1rem;border-radius:8px;z-index:50}
+.skip:focus{left:.5rem}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;width:42rem;height:42rem;border-radius:50%;filter:blur(110px);opacity:.2;background:var(--accent);left:-12rem;top:-14rem;animation:drift 22s ease-in-out infinite alternate}
+.aurora i+i{background:#7c4dff;left:auto;right:-10rem;top:38vh;animation-duration:28s;animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translate(8rem,6rem) scale(1.2)}}
+header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.8);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.8rem}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;text-decoration:none;letter-spacing:.03em}
+.brand img{width:30px;height:30px;border-radius:8px}
+nav{display:flex;align-items:center;gap:1.2rem;font-size:.9rem;color:var(--muted)}
+nav a{text-decoration:none}nav a:hover{color:var(--text)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;color:var(--text);font-size:.85rem;white-space:nowrap}
+.pill:hover{border-color:var(--accent);color:var(--text)}
+.lang{display:flex}.lang label{border:1px solid var(--line);padding:.3rem .6rem;font:inherit;font-size:.8rem;cursor:pointer;color:var(--text)}
+.lang label:first-of-type{border-radius:999px 0 0 999px}
+.lang label:last-of-type{border-radius:0 999px 999px 0;border-left:0}
+html:has(#lang-fr:checked) label[for="lang-fr"],
+html:has(#lang-en:checked) label[for="lang-en"]{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:600}
+html:has(#lang-fr:focus-visible) label[for="lang-fr"],
+html:has(#lang-en:focus-visible) label[for="lang-en"]{outline:2px solid var(--accent);outline-offset:2px}
+.lang-radio{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+/* Language switch: French by default, English when its radio is checked. */
+.i18n-en{display:none!important}
+html:has(#lang-en:checked) .i18n-en{display:revert!important}
+html:has(#lang-en:checked) .i18n-fr{display:none!important}
+.hero{padding:4.5rem 0 2rem;text-align:center}
+.eyebrow{color:var(--accent);font-size:.75rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin:0 0 1rem}
+h1{font-size:clamp(2.5rem,6.5vw,4.8rem);line-height:1.02;letter-spacing:-.035em;margin:0 auto 1.1rem;max-width:16ch}
+h1 span{background:linear-gradient(100deg,var(--accent),#b388ff,var(--accent));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.lead{max-width:58ch;margin:0 auto 2rem;color:var(--muted);font-size:1.15rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.4rem;border-radius:12px;border:1px solid var(--line);text-decoration:none;font-weight:600;transition:transform .15s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.p{background:var(--accent);color:var(--on);border-color:var(--accent);position:relative;overflow:hidden}
+.btn.p::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-100%);animation:sh 3.5s 1.5s infinite}
+@keyframes sh{to{transform:translateX(100%)}}
+.fine{color:var(--muted);font-size:.85rem;margin-top:1rem}
+.frame{margin:3rem auto 0;max-width:1000px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--s1);box-shadow:0 30px 120px -30px color-mix(in srgb,var(--accent) 45%,transparent)}
+.dots{display:flex;gap:6px;padding:.7rem 1rem;border-bottom:1px solid var(--line)}
+.dots i{width:10px;height:10px;border-radius:50%;background:#333}
+.frame img{display:block;width:100%;height:auto}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin:4rem 0;border:1px solid var(--line);border-radius:var(--r);background:var(--s1);overflow:hidden}
+.facts div{padding:1.4rem;border-right:1px solid var(--line)}
+.facts div:last-child{border:0}
+.facts b{display:block;font-size:2rem;color:var(--accent);line-height:1}
+.facts .label{display:block;color:var(--muted);font-size:.9rem;margin-top:.35rem}
+section{padding:3.5rem 0}
+.head{max-width:48rem;margin-bottom:2.2rem}
+.head p{color:var(--muted);margin:.7rem 0 0}
+h2{font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.12;letter-spacing:-.025em;margin:0}
+h3{margin:0;font-size:1.05rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.step{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:1.5rem;display:flex;flex-direction:column;gap:.7rem}
+.step p{margin:0;color:var(--muted);font-size:.95rem}
+.num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-weight:700;font-size:.85rem}
+pre{background:#050505;border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;overflow-x:auto;font-size:.8rem;line-height:1.65;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+:not(pre)>code{background:var(--s2);border:1px solid var(--line);border-radius:6px;padding:.08rem .38rem;font-size:.85em}
+.note{color:var(--muted);font-size:.85rem;margin-top:1rem}
+.note code{font-size:.85em}
+.sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem}
+.site{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:1rem;transition:border-color .2s,transform .2s}
+.site:hover{border-color:var(--accent);transform:translateY(-2px)}
+.site b{display:block}
+.site span{display:block;color:var(--muted);font-size:.8rem;margin-top:.15rem}
+.site em{display:block;font-style:normal;color:var(--accent);font-size:.72rem;margin-top:.5rem}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+td code{white-space:nowrap}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:1.5rem;transition:border-color .2s}
+.card:hover{border-color:var(--accent)}
+.card p{margin:.6rem 0 0;color:var(--muted);font-size:.95rem}
+.card code{font-size:.82em}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1.6rem;list-style:none;padding:0;margin:0}
+.checks li{position:relative;padding-left:1.8rem;color:var(--muted)}
+.checks li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+details{border-bottom:1px solid var(--line);padding:1.05rem 0}
+summary{cursor:pointer;font-weight:600;font-size:1.02rem}
+details p{color:var(--muted);margin:.6rem 0 0}
+.band{border:1px solid var(--line);border-radius:24px;background:radial-gradient(60rem 20rem at 50% 0%,color-mix(in srgb,var(--accent) 18%,transparent),transparent),var(--s1);padding:3rem 2rem;text-align:center;margin:1rem 0 2rem}
+.band h2{max-width:20ch;margin:0 auto .8rem}
+.band p{max-width:56ch;margin:0 auto 1.6rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+footer nav{gap:1rem}
+@media(max-width:860px){nav .hide{display:none}.steps,.split,.grid3{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:560px){.checks{grid-template-columns:1fr}.hero{padding-top:3rem}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body id="top">
+<div class="aurora" aria-hidden="true"><i></i><i></i></div>
+<a class="skip" href="#main"><span class="i18n-fr" lang="fr">Aller au contenu</span><span class="i18n-en" lang="en">Skip to content</span></a>
+
+<header><div class="wrap">
+  <a class="brand" href="#top"><img src="assets/quark.png" alt="" width="30" height="30">Sites Quark</a>
+  <nav aria-label="Navigation">
+    <a class="hide" href="#how"><span class="i18n-fr" lang="fr">Installer</span><span class="i18n-en" lang="en">Install</span></a>
+    <a class="hide" href="#sites"><span class="i18n-fr" lang="fr">Sites</span><span class="i18n-en" lang="en">Sites</span></a>
+    <a class="hide" href="#manifest"><span class="i18n-fr" lang="fr">Manifeste</span><span class="i18n-en" lang="en">Manifest</span></a>
+    <a class="hide" href="#drivers"><span class="i18n-fr" lang="fr">Drivers</span><span class="i18n-en" lang="en">Drivers</span></a>
+    <a class="hide" href="https://matheotaku4.github.io/Quark/">Quark ↗</a>
+    <span class="lang" role="group" aria-label="Langue / Language">
+      <input class="lang-radio" type="radio" name="lang" id="lang-fr" checked>
+      <input class="lang-radio" type="radio" name="lang" id="lang-en">
+      <label for="lang-fr">FR</label><label for="lang-en">EN</label>
+    </span>
+    <a class="pill" href="https://github.com/Matheotaku4/Quark-sites-extension">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="hero">
+      <div class="i18n-fr" lang="fr">
+        <p class="eyebrow">Extension officielle · Quark · JSON</p>
+        <h1>La recherche de sites. <span>En une extension.</span></h1>
+        <p class="lead">Réactive les sept sites de recherche de Quark avec un seul fichier JSON. Aucun code, aucun compte, aucune télémétrie : Quark lit le manifeste et s'arrête là.</p>
+        <div class="cta">
+          <a class="btn p" href="#how">Installer dans Quark</a>
+          <a class="btn" href="https://matheotaku4.github.io/Quark/">Découvrir Quark ↗</a>
+        </div>
+        <p class="fine">Gratuit · open source · licence MIT · schemaVersion 1</p>
+      </div>
+      <div class="i18n-en" lang="en">
+        <p class="eyebrow">Official extension · Quark · JSON</p>
+        <h1>Site search. <span>As one extension.</span></h1>
+        <p class="lead">Restore Quark's seven search sites with a single JSON file. No code, no account, no telemetry: Quark reads the manifest and nothing else.</p>
+        <div class="cta">
+          <a class="btn p" href="#how">Install in Quark</a>
+          <a class="btn" href="https://matheotaku4.github.io/Quark/">Discover Quark ↗</a>
+        </div>
+        <p class="fine">Free · open source · MIT licence · schemaVersion 1</p>
+      </div>
+      <div class="frame">
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="i18n-fr" lang="fr"><img src="assets/site-search-fr.png" alt="Recherche multi-sites dans Quark, résultats groupés par site" width="1360" height="860"></div>
+        <div class="i18n-en" lang="en"><img src="assets/site-search-en.png" alt="Multi-site search in Quark, results grouped by site" width="1360" height="860"></div>
+      </div>
+    </div>
+
+    <div class="facts">
+      <div><b>7</b><span class="label"><span class="i18n-fr" lang="fr">sites de recherche</span><span class="i18n-en" lang="en">search sites</span></span></div>
+      <div><b>3</b><span class="label"><span class="i18n-fr" lang="fr">types de drivers</span><span class="i18n-en" lang="en">driver types</span></span></div>
+      <div><b>1</b><span class="label"><span class="i18n-fr" lang="fr">fichier à installer</span><span class="i18n-en" lang="en">file to install</span></span></div>
+      <div><b>0</b><span class="label"><span class="i18n-fr" lang="fr">code exécuté</span><span class="i18n-en" lang="en">code executed</span></span></div>
+    </div>
+
+    <section id="how">
+      <div class="i18n-fr" lang="fr">
+        <div class="head">
+          <p class="eyebrow">Démarrage</p>
+          <h2>Trois étapes, aucun installeur.</h2>
+          <p>Ajoute l'URL brute du manifeste à la configuration de Quark, puis redémarre l'application.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="num">1</span>
+            <h3>Copie l'URL brute</h3>
+            <p>Le manifeste est un simple fichier JSON servi par GitHub.</p>
+            <pre><code>https://raw.githubusercontent.com/Matheotaku4/Quark-sites-extension/main/quark-sites.json</code></pre>
+          </div>
+          <div class="step">
+            <span class="num">2</span>
+            <h3>Ajoute-la à ta configuration</h3>
+            <p>Édite <code>~/.config/quark/config.json</code> et complète <code>settings.extension_sources</code>.</p>
+            <pre><code>{
+  "settings": {
+    "extension_sources": [
+      "https://raw.githubusercontent.com/Matheotaku4/Quark-sites-extension/main/quark-sites.json"
+    ]
+  }
+}</code></pre>
+          </div>
+          <div class="step">
+            <span class="num">3</span>
+            <h3>Redémarre Quark</h3>
+            <p>Ouvre une fiche de jeu puis les sites de téléchargement : les sept résultats apparaissent, groupés par site.</p>
+            <pre><code># cache local
+~/.config/quark/extensions.json</code></pre>
+          </div>
+        </div>
+        <p class="note">Le manifeste est mis en cache dans <code>~/.config/quark/extensions.json</code>. Supprime ce fichier puis redémarre pour forcer une relecture.</p>
+      </div>
+      <div class="i18n-en" lang="en">
+        <div class="head">
+          <p class="eyebrow">Getting started</p>
+          <h2>Three steps, no installer.</h2>
+          <p>Add the manifest's raw URL to Quark's configuration, then restart the app.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <span class="num">1</span>
+            <h3>Copy the raw URL</h3>
+            <p>The manifest is a plain JSON file served by GitHub.</p>
+            <pre><code>https://raw.githubusercontent.com/Matheotaku4/Quark-sites-extension/main/quark-sites.json</code></pre>
+          </div>
+          <div class="step">
+            <span class="num">2</span>
+            <h3>Add it to your config</h3>
+            <p>Edit <code>~/.config/quark/config.json</code> and fill in <code>settings.extension_sources</code>.</p>
+            <pre><code>{
+  "settings": {
+    "extension_sources": [
+      "https://raw.githubusercontent.com/Matheotaku4/Quark-sites-extension/main/quark-sites.json"
+    ]
+  }
+}</code></pre>
+          </div>
+          <div class="step">
+            <span class="num">3</span>
+            <h3>Restart Quark</h3>
+            <p>Open a game page and the download-sites button: the seven results appear, grouped by site.</p>
+            <pre><code># local cache
+~/.config/quark/extensions.json</code></pre>
+          </div>
+        </div>
+        <p class="note">The manifest is cached in <code>~/.config/quark/extensions.json</code>. Delete that file and restart to force a refresh.</p>
+      </div>
+    </section>
+
+    <section id="sites">
+      <div class="i18n-fr" lang="fr">
+        <div class="head">
+          <p class="eyebrow">Les sept sites</p>
+          <h2>Tout ce que Quark fournissait, réuni.</h2>
+          <p>Chaque entrée utilise un driver intégré. Les identifiants sont imposés par Quark : ne les renomme pas.</p>
+        </div>
+      </div>
+      <div class="i18n-en" lang="en">
+        <div class="head">
+          <p class="eyebrow">The seven sites</p>
+          <h2>Everything Quark used to ship, together.</h2>
+          <p>Each entry uses a built-in driver. Quark fixes the identifiers: do not rename them.</p>
+        </div>
+      </div>
+      <div class="sites">
+        <div class="site"><b>GameBounty</b><span>gamebounty.st</span><em>gamebounty</em></div>
+        <div class="site"><b>AnkerGames</b><span>ankergames.net</span><em>ankergames</em></div>
+        <div class="site"><b>AstralGames</b><span>astralgames.net</span><em>astralgames</em></div>
+        <div class="site"><b>Kryoto</b><span>kryo.to</span><em>kryoto</em></div>
+        <div class="site"><b>Online-Fix</b><span>online-fix.me</span><em>onlinefix</em></div>
+        <div class="site"><b>ZeiGames</b><span>zeigames.com</span><em>zeigames</em></div>
+        <div class="site"><b>scene.cat</b><span>scene.cat</span><em>scenecat</em></div>
+      </div>
+    </section>
+
+    <section id="manifest">
+      <div class="i18n-fr" lang="fr">
+        <div class="head">
+          <p class="eyebrow">Le manifeste</p>
+          <h2>Un fichier, un schéma strict.</h2>
+          <p>Le manifeste décrit l'extension et ses sites. Un seul site invalide rejette le fichier entier.</p>
+        </div>
+      </div>
+      <div class="i18n-en" lang="en">
+        <div class="head">
+          <p class="eyebrow">The manifest</p>
+          <h2>One file, a strict schema.</h2>
+          <p>The manifest describes the extension and its sites. A single invalid site rejects the whole file.</p>
+        </div>
+      </div>
+      <div class="split">
+        <div>
+          <div class="i18n-fr" lang="fr">
+            <table>
+              <thead><tr><th>Champ</th><th>Requis</th><th>Règle</th></tr></thead>
+              <tbody>
+                <tr><td><code>schemaVersion</code></td><td>oui</td><td><code>1</code></td></tr>
+                <tr><td><code>id</code></td><td>oui</td><td><code>[a-z0-9._-]{1,64}</code></td></tr>
+                <tr><td><code>name</code></td><td>oui</td><td>1 à 80 caractères</td></tr>
+                <tr><td><code>version</code></td><td>oui</td><td>1 à 32 caractères</td></tr>
+                <tr><td><code>sites</code></td><td>oui</td><td>1 à 64 sites uniques</td></tr>
+                <tr><td><code>searchUrl</code></td><td>oui</td><td>HTTPS, contient <code>{query}</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="i18n-en" lang="en">
+            <table>
+              <thead><tr><th>Field</th><th>Required</th><th>Rule</th></tr></thead>
+              <tbody>
+                <tr><td><code>schemaVersion</code></td><td>yes</td><td><code>1</code></td></tr>
+                <tr><td><code>id</code></td><td>yes</td><td><code>[a-z0-9._-]{1,64}</code></td></tr>
+                <tr><td><code>name</code></td><td>yes</td><td>1 to 80 characters</td></tr>
+                <tr><td><code>version</code></td><td>yes</td><td>1 to 32 characters</td></tr>
+                <tr><td><code>sites</code></td><td>yes</td><td>1 to 64 unique sites</td></tr>
+                <tr><td><code>searchUrl</code></td><td>yes</td><td>HTTPS, contains <code>{query}</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <pre><code>{
+  "schemaVersion": 1,
+  "id": "quark-sites",
+  "name": "Sites Quark",
+  "version": "1.0.0",
+  "homepage": "https://github.com/Matheotaku4/Quark",
+  "sites": [
+    {
+      "id": "gamebounty",
+      "label": "GameBounty",
+      "host": "gamebounty.st",
+      "searchUrl": "https://gamebounty.st/search?q={query}",
+      "driver": "gamebounty"
+    }
+  ]
+}</code></pre>
+          <p class="note"><a class="i18n-fr" lang="fr" href="https://github.com/Matheotaku4/Quark/tree/main/docs/extensions">Spécification complète dans Quark ↗</a><a class="i18n-en" lang="en" href="https://github.com/Matheotaku4/Quark/tree/main/docs/extensions">Full specification in Quark ↗</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="drivers">
+      <div class="i18n-fr" lang="fr">
+        <div class="head">
+          <p class="eyebrow">Drivers</p>
+          <h2>Sept adaptateurs intégrés, deux drivers génériques.</h2>
+        </div>
+        <div class="grid3">
+          <div class="card"><h3>Intégrés</h3><p><code>gamebounty</code> · <code>ankergames</code> · <code>astralgames</code> · <code>kryoto</code> · <code>onlinefix</code> · <code>zeigames</code> · <code>scenecat</code>. Aucune configuration supplémentaire.</p></div>
+          <div class="card"><h3>json</h3><p>Pour une API JSON. <code>list</code>, <code>title</code>, <code>cover</code> sont des chemins à points ; <code>{slug}</code> reprend le champ correspondant.</p></div>
+          <div class="card"><h3>html</h3><p>Pour une page HTML. Chaque champ accepte <code>selector</code>, <code>attr</code>, <code>template</code>, <code>stripPrefix</code> et <code>stripSuffix</code>.</p></div>
+        </div>
+      </div>
+      <div class="i18n-en" lang="en">
+        <div class="head">
+          <p class="eyebrow">Drivers</p>
+          <h2>Seven built-in adapters, two generic drivers.</h2>
+        </div>
+        <div class="grid3">
+          <div class="card"><h3>Built-in</h3><p><code>gamebounty</code> · <code>ankergames</code> · <code>astralgames</code> · <code>kryoto</code> · <code>onlinefix</code> · <code>zeigames</code> · <code>scenecat</code>. No extra configuration.</p></div>
+          <div class="card"><h3>json</h3><p>For a JSON API. <code>list</code>, <code>title</code> and <code>cover</code> are dot paths; <code>{slug}</code> is replaced by the matching field.</p></div>
+          <div class="card"><h3>html</h3><p>For an HTML page. Each field accepts <code>selector</code>, <code>attr</code>, <code>template</code>, <code>stripPrefix</code> and <code>stripSuffix</code>.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="security">
+      <div class="i18n-fr" lang="fr">
+        <div class="head">
+          <p class="eyebrow">Sécurité</p>
+          <h2>Rien d'exécuté. Rien d'envoyé sans demande.</h2>
+        </div>
+        <ul class="checks">
+          <li>HTTPS obligatoire, hôtes publics uniquement.</li>
+          <li>Aucun cookie, aucun en-tête Authorization, aucun code exécuté.</li>
+          <li>Recherche désactivée par défaut : sans URL, zéro requête.</li>
+          <li>256 Kio maximum, 64 sites, 8 résultats par site.</li>
+          <li>Le réseau ne sert qu'à charger le manifeste absent du cache et à une recherche demandée.</li>
+          <li>Un seul site invalide rejette le manifeste entier.</li>
+        </ul>
+      </div>
+      <div class="i18n-en" lang="en">
+        <div class="head">
+          <p class="eyebrow">Security</p>
+          <h2>Nothing executed. Nothing sent without a request.</h2>
+        </div>
+        <ul class="checks">
+          <li>HTTPS required, public hosts only.</li>
+          <li>No cookies, no Authorization header, no executable code.</li>
+          <li>Search is off by default: with no URL, zero requests.</li>
+          <li>256 KiB maximum, 64 sites, 8 results per site.</li>
+          <li>The network is only used to load an uncached manifest and to run a requested search.</li>
+          <li>A single invalid site rejects the whole manifest.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="i18n-fr" lang="fr">
+        <div class="head"><h2>Questions courtes.</h2></div>
+        <details><summary>Où se trouve la configuration ?</summary><p>Dans <code>~/.config/quark/config.json</code>, section <code>settings.extension_sources</code>.</p></details>
+        <details><summary>Comment forcer une mise à jour ?</summary><p>Supprime <code>~/.config/quark/extensions.json</code> et redémarre Quark.</p></details>
+        <details><summary>Comment désactiver l'extension ?</summary><p>Retire l'URL de <code>settings.extension_sources</code> et redémarre. Aucune recherche ne sera plus envoyée.</p></details>
+        <details><summary>Quark exécute-t-il cette page ?</summary><p>Non. Quark ne lit que <code>quark-sites.json</code>. Cette page GitHub Pages est une documentation statique, sans JavaScript.</p></details>
+      </div>
+      <div class="i18n-en" lang="en">
+        <div class="head"><h2>Short questions.</h2></div>
+        <details><summary>Where is the configuration?</summary><p>In <code>~/.config/quark/config.json</code>, under <code>settings.extension_sources</code>.</p></details>
+        <details><summary>How do I force a refresh?</summary><p>Delete <code>~/.config/quark/extensions.json</code> and restart Quark.</p></details>
+        <details><summary>How do I disable the extension?</summary><p>Remove the URL from <code>settings.extension_sources</code> and restart. No search will be sent anymore.</p></details>
+        <details><summary>Does Quark run this page?</summary><p>No. Quark only reads <code>quark-sites.json</code>. This GitHub Pages site is static documentation, with no JavaScript.</p></details>
+      </div>
+    </section>
+
+    <section>
+      <div class="band">
+        <div class="i18n-fr" lang="fr">
+          <p class="eyebrow">Quark</p>
+          <h2>Vos jeux. Un seul lanceur.</h2>
+          <p>Cette extension ne fait qu'une chose : rendre à Quark sa recherche multi-sites. Le reste — bibliothèque, Proton, sauvegardes, succès — est dans Quark.</p>
+          <div class="cta">
+            <a class="btn p" href="https://matheotaku4.github.io/Quark/">Visiter le site de Quark ↗</a>
+            <a class="btn" href="https://github.com/Matheotaku4/Quark">Voir le dépôt Quark</a>
+          </div>
+        </div>
+        <div class="i18n-en" lang="en">
+          <p class="eyebrow">Quark</p>
+          <h2>Your games. One quiet launcher.</h2>
+          <p>This extension does one thing: give Quark its multi-site search back. The rest — library, Proton, saves, achievements — lives in Quark.</p>
+          <div class="cta">
+            <a class="btn p" href="https://matheotaku4.github.io/Quark/">Visit the Quark site ↗</a>
+            <a class="btn" href="https://github.com/Matheotaku4/Quark">View the Quark repository</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <span>Sites Quark · MIT · JSON</span>
+  <nav aria-label="Liens Quark">
+    <a href="https://github.com/Matheotaku4/Quark-sites-extension"><span class="i18n-fr" lang="fr">Source</span><span class="i18n-en" lang="en">Source</span></a>
+    <a href="https://matheotaku4.github.io/Quark/"><span class="i18n-fr" lang="fr">Site Quark</span><span class="i18n-en" lang="en">Quark site</span></a>
+    <a href="https://github.com/Matheotaku4/Quark/wiki"><span class="i18n-fr" lang="fr">Wiki</span><span class="i18n-en" lang="en">Wiki</span></a>
+    <a href="https://github.com/Matheotaku4/Quark/releases"><span class="i18n-fr" lang="fr">Releases</span><span class="i18n-en" lang="en">Releases</span></a>
+    <a href="https://github.com/Matheotaku4/Quark/tree/main/docs/extensions"><span class="i18n-fr" lang="fr">Docs</span><span class="i18n-en" lang="en">Docs</span></a>
+  </nav>
+</div></footer>
+</body>
+</html>
