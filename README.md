@@ -167,9 +167,10 @@ Un manifeste est rejeté en entier si un seul site est invalide.
 - 256 Kio maximum, 64 sites maximum, 8 résultats par site par défaut.
 - Le réseau n'est utilisé que pour charger un manifeste absent du cache et lors
   d'une recherche demandée.
-- Le dépôt de l'extension ne contient ni JavaScript, ni script shell, ni
-  binaire, ni hook d'installation. La page GitHub Pages est un simple document
-  statique que Quark ne charge jamais.
+- Aucun code exécutable dans le dépôt : ni JavaScript, ni script shell, ni
+  hook d'installation. Les polices et les captures de `site/assets/` sont des
+  fichiers statiques destinés à la documentation ; Quark ne charge jamais la
+  page GitHub Pages.
 
 ## Dépannage
 
