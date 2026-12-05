@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sites Quark — extension de recherche pour Quark</title>
+<title>Sites Quark — extension de Quark</title>
 <meta name="description" content="Réactive la recherche multi-sites de Quark avec un seul fichier JSON : GameBounty, AnkerGames, AstralGames, Kryoto, Online-Fix, scene.cat, Arkona et ZeiGames. Aucun code exécuté.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://matheotaku4.github.io/Quark-sites-extension/">
-<meta property="og:title" content="Sites Quark — extension de recherche pour Quark">
+<meta property="og:title" content="Sites Quark — extension de Quark">
 <meta property="og:description" content="Un fichier JSON pour rendre à Quark ses huit sites de recherche. Aucun code, aucune télémétrie.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://matheotaku4.github.io/Quark-sites-extension/">
@@ -18,121 +18,159 @@
 @font-face{font-family:Archivo;src:url(assets/Archivo-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:Archivo;src:url(assets/Archivo-Medium.ttf) format("truetype");font-weight:500 600;font-display:swap}
 @font-face{font-family:Archivo;src:url(assets/Archivo-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
-:root{color-scheme:dark;--bg:#000;--s1:#0b0b0b;--s2:#141414;--line:#262626;--text:#f5f5f5;--muted:#a8a8a8;--accent:#2e9bff;--on:#001a33;--r:16px;--max:1120px}
+/* Tokens repris du site Quark (thème AMOLED, quark-tauri/ui/styles.css) */
+:root{color-scheme:dark;--bg:#000;--panel:#050505;--surface:#0d0d0d;--surface-hover:#171717;--border:#262626;--text:#f5f5f5;--text-dim:#a8a8a8;--text-faint:#8a8a8a;--accent:#2e9bff;--live:#4cd07d;--glow:color-mix(in srgb,var(--accent) 24%,transparent);--max:1180px;--r:12px}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:5rem}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60rem 30rem at 75% -5%,color-mix(in srgb,var(--accent) 16%,transparent),transparent)}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+body{margin:0;background:var(--bg);color:var(--text);font:500 16px/1.6 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;position:relative}
+body::before{content:"";position:absolute;inset:0 0 auto 0;height:720px;z-index:-1;background:radial-gradient(900px 440px at 50% -90px,var(--glow),transparent 70%);transform-origin:50% 0;animation:breathe 9s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{50%{opacity:.6;transform:scaleX(1.08)}}
 img{display:block;max-width:100%;height:auto}a{color:inherit}
 code,pre,kbd{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+::selection{background:color-mix(in srgb,var(--accent) 35%,transparent)}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 1.5rem}
-.skip{position:absolute;left:-999px;top:.5rem;background:var(--accent);color:var(--on);padding:.5rem 1rem;border-radius:8px;z-index:50}
-.skip:focus{left:.5rem}
-.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.aurora i{position:absolute;width:42rem;height:42rem;border-radius:50%;filter:blur(110px);opacity:.2;background:var(--accent);left:-12rem;top:-14rem;animation:drift 22s ease-in-out infinite alternate}
-.aurora i+i{background:#7c4dff;left:auto;right:-10rem;top:38vh;animation-duration:28s;animation-direction:alternate-reverse}
-@keyframes drift{to{transform:translate(8rem,6rem) scale(1.2)}}
-header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.8);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.8rem}
-.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;text-decoration:none;letter-spacing:.03em}
-.brand img{width:30px;height:30px;border-radius:8px}
-nav{display:flex;align-items:center;gap:1.2rem;font-size:.9rem;color:var(--muted)}
-nav a{text-decoration:none}nav a:hover{color:var(--text)}
-.pill{border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;color:var(--text);font-size:.85rem;white-space:nowrap}
-.pill:hover{border-color:var(--accent);color:var(--text)}
-.lang{display:flex}.lang label{border:1px solid var(--line);padding:.3rem .6rem;font:inherit;font-size:.8rem;cursor:pointer;color:var(--text)}
-.lang label:first-of-type{border-radius:999px 0 0 999px}
-.lang label:last-of-type{border-radius:0 999px 999px 0;border-left:0}
-html:has(#lang-fr:checked) label[for="lang-fr"],
-html:has(#lang-en:checked) label[for="lang-en"]{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:600}
-html:has(#lang-fr:focus-visible) label[for="lang-fr"],
-html:has(#lang-en:focus-visible) label[for="lang-en"]{outline:2px solid var(--accent);outline-offset:2px}
-.lang-radio{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.skip{position:absolute;left:-999px;top:.5rem;background:var(--text);color:var(--bg);padding:.5rem 1rem;border-radius:11px;z-index:50}.skip:focus{left:.5rem}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-/* Language switch: French by default, English when its radio is checked. */
+/* barre du haut : plate, 52px, onglets capitales + soulignement 2px */
+header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.6);-webkit-backdrop-filter:saturate(1.5) blur(18px);backdrop-filter:saturate(1.5) blur(18px);border-bottom:1px solid #ffffff14}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:52px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.brand img{width:24px;height:24px}
+.brand-sub{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);border-radius:99px;padding:2px 9px;font-size:10.5px;font-weight:700;letter-spacing:.12em}
+header nav{display:flex;align-items:center;gap:4px;height:100%}
+header nav a:not(.pill){position:relative;display:flex;align-items:center;height:100%;padding:0 12px;color:var(--text-dim);text-decoration:none;font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;transition:color .14s;white-space:nowrap}
+header nav a:not(.pill):hover,header nav a.on{color:var(--text)}
+header nav a.on::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;background:var(--accent);border-radius:2px}
+.pill,.lang label{border:1px solid var(--border);color:var(--text-dim);background:none;font:inherit;font-size:13px;cursor:pointer;transition:background-color .14s,color .14s}
+.pill{border-radius:9px;padding:.35rem .8rem;margin-left:8px;text-decoration:none;white-space:nowrap}
+.pill:hover{background:var(--surface-hover);color:var(--text)}
+.lang{display:flex;margin-left:8px}
+.lang label{padding:.3rem .65rem;font-size:13px}
+.lang label:first-of-type{border-radius:9px 0 0 9px}
+.lang label:last-of-type{border-radius:0 9px 9px 0;border-left:0}
+.lang label:hover{color:var(--text)}
+html:has(#lang-fr:checked) label[for="lang-fr"],html:has(#lang-en:checked) label[for="lang-en"]{background:var(--surface-hover);color:var(--text)}
+html:has(#lang-fr:focus-visible) label[for="lang-fr"],html:has(#lang-en:focus-visible) label[for="lang-en"]{outline:2px solid var(--accent);outline-offset:2px}
+.lang-radio{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .i18n-en{display:none!important}
 html:has(#lang-en:checked) .i18n-en{display:revert!important}
 html:has(#lang-en:checked) .i18n-fr{display:none!important}
-.hero{padding:4.5rem 0 2rem;text-align:center}
-.eyebrow{color:var(--accent);font-size:.75rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin:0 0 1rem}
-h1{font-size:clamp(2.5rem,6.5vw,4.8rem);line-height:1.02;letter-spacing:-.035em;margin:0 auto 1.1rem;max-width:16ch}
-h1 span{background:linear-gradient(100deg,var(--accent),#b388ff,var(--accent));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
-@keyframes shine{to{background-position:200% center}}
-.lead{max-width:58ch;margin:0 auto 2rem;color:var(--muted);font-size:1.15rem}
-.cta{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.4rem;border-radius:12px;border:1px solid var(--line);text-decoration:none;font-weight:600;transition:transform .15s,border-color .2s}
-.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
-.btn.p{background:var(--accent);color:var(--on);border-color:var(--accent);position:relative;overflow:hidden}
-.btn.p::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-100%);animation:sh 3.5s 1.5s infinite}
-@keyframes sh{to{transform:translateX(100%)}}
-.fine{color:var(--muted);font-size:.85rem;margin-top:1rem}
-.frame{margin:3rem auto 0;max-width:1000px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--s1);box-shadow:0 30px 120px -30px color-mix(in srgb,var(--accent) 45%,transparent)}
-.dots{display:flex;gap:6px;padding:.7rem 1rem;border-bottom:1px solid var(--line)}
-.dots i{width:10px;height:10px;border-radius:50%;background:#333}
+/* titres */
+.eyebrow{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 1rem}
+h1{font-size:clamp(2.6rem,6.5vw,5rem);line-height:1.02;letter-spacing:-.04em;font-weight:700;margin:0 auto 1.2rem;max-width:14ch}
+h1 span{background:linear-gradient(100deg,var(--accent) 30%,#a6d7ff 50%,var(--accent) 70%) 0 0/200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+h2{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.1;letter-spacing:-.04em;font-weight:700;margin:0 0 1rem}
+h3{margin:0;font-size:1.1rem;letter-spacing:-.01em}
+.lead{max-width:56ch;margin:0 auto 2rem;color:var(--text-dim);font-size:1.15rem}
+/* hero */
+.hero{text-align:center;padding:5rem 0 0}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;margin-bottom:1.8rem;border-radius:99px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--border);color:var(--text-dim);font-size:13px;text-decoration:none;transition:background-color .14s,color .14s}
+.badge:hover{background:var(--surface-hover);color:var(--text)}
+.badge b{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);border-radius:99px;padding:2px 10px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.badge b::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:currentColor;vertical-align:1px;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 65%,transparent)}100%{box-shadow:0 0 0 8px transparent}}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 24px;border-radius:11px;font-weight:700;text-decoration:none;color:var(--text-dim);box-shadow:inset 0 0 0 1px var(--border);transition:transform .2s,background-color .14s,color .14s,filter .14s}
+.btn:hover{background:var(--surface);color:var(--text);transform:translateY(-2px)}
+.btn.p{background:var(--text);color:var(--bg);box-shadow:0 8px 32px -8px var(--glow);position:relative;overflow:hidden}
+.btn.p:hover{background:var(--text);filter:brightness(.88)}
+.btn.p::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(46,155,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 4s 2s infinite}
+@keyframes sweep{to{transform:translateX(120%)}}
+.fine{color:var(--text-faint);font-size:.85rem;margin-top:1rem}
+.frame{margin:3.5rem auto 0;max-width:1000px;border:1px solid #ffffff1f;border-radius:18px;overflow:hidden;background:var(--bg);box-shadow:0 40px 120px -30px var(--glow),0 30px 60px #000;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
 .frame img{display:block;width:100%;height:auto}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);margin:4rem 0;border:1px solid var(--line);border-radius:var(--r);background:var(--s1);overflow:hidden}
-.facts div{padding:1.4rem;border-right:1px solid var(--line)}
+.frame-note{text-align:center;color:var(--text-faint);font-size:.8rem;margin:.9rem 0 0}
+/* chiffres */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin:3.5rem 0;border:1px solid var(--border);border-radius:20px;background:var(--surface);overflow:hidden}
+.facts div{padding:1.4rem;border-right:1px solid var(--border)}
 .facts div:last-child{border:0}
-.facts b{display:block;font-size:2rem;color:var(--accent);line-height:1}
-.facts .label{display:block;color:var(--muted);font-size:.9rem;margin-top:.35rem}
-section{padding:3.5rem 0}
-.head{max-width:48rem;margin-bottom:2.2rem}
-.head p{color:var(--muted);margin:.7rem 0 0}
-h2{font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.12;letter-spacing:-.025em;margin:0}
-h3{margin:0;font-size:1.05rem}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.step{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:1.5rem;display:flex;flex-direction:column;gap:.7rem}
-.step p{margin:0;color:var(--muted);font-size:.95rem}
+.facts b{display:block;font-size:2.6rem;line-height:1.2;letter-spacing:-.03em;color:var(--text)}
+.facts .label{display:block;color:var(--text-faint);font-size:.9rem;margin-top:.2rem}
+/* sections */
+section{padding:4rem 0}
+.head{max-width:44rem;margin-bottom:2.5rem}
+.head p{color:var(--text-dim);margin:.7rem 0 0}
+/* étapes */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step,.card,.site{position:relative;background:linear-gradient(var(--surface),#090909) padding-box,linear-gradient(160deg,#ffffff2b,#ffffff0a 45%,#2e9bff26) border-box;border:1px solid transparent;border-radius:var(--r);transition:background-color .14s,transform .2s}
+.step:hover,.card:hover,.site:hover{background:linear-gradient(var(--surface-hover),var(--surface-hover)) padding-box,linear-gradient(160deg,var(--accent),#ffffff12 60%) border-box;transform:translateY(-2px)}
+.step::before,.card::before,.site::before{content:"";position:absolute;left:0;top:1.4rem;bottom:1.4rem;width:3px;border-radius:3px;background:var(--accent);opacity:0;transition:opacity .14s}
+.step:hover::before,.card:hover::before,.site:hover::before{opacity:1}
+.step{padding:1.5rem;display:flex;flex-direction:column;gap:.7rem}
+.step p{margin:0;color:var(--text-dim);font-size:.95rem}
 .num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);font-weight:700;font-size:.85rem}
-pre{background:#050505;border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;overflow-x:auto;font-size:.8rem;line-height:1.65;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-:not(pre)>code{background:var(--s2);border:1px solid var(--line);border-radius:6px;padding:.08rem .38rem;font-size:.85em}
-.note{color:var(--muted);font-size:.85rem;margin-top:1rem}
-.note code{font-size:.85em}
-.sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem}
-.site{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:1rem;transition:border-color .2s,transform .2s}
-.site:hover{border-color:var(--accent);transform:translateY(-2px)}
+pre{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:1rem 1.1rem;overflow-x:auto;font-size:.82rem;line-height:1.65;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+:not(pre)>code{background:var(--surface-hover);border:1px solid var(--border);border-radius:6px;padding:.08rem .38rem;font-size:.85em}
+.note{color:var(--text-faint);font-size:.85rem;margin-top:1rem}
+.note a{color:var(--accent);text-decoration:none}
+.note a:hover{text-decoration:underline}
+/* sites */
+.sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.site{padding:1.1rem}
 .site b{display:block}
-.site span{display:block;color:var(--muted);font-size:.8rem;margin-top:.15rem}
-.site em{display:block;font-style:normal;color:var(--accent);font-size:.72rem;margin-top:.5rem}
-.split{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:start}
+.site span{display:block;color:var(--text-dim);font-size:.8rem;margin-top:.15rem}
+.site em{display:inline-block;font-style:normal;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);border-radius:99px;padding:2px 9px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-top:.6rem}
+/* manifeste */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:start}
 table{width:100%;border-collapse:collapse;font-size:.9rem}
-th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--muted);font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--text-faint);font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
 td code{white-space:nowrap}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:1.5rem;transition:border-color .2s}
-.card:hover{border-color:var(--accent)}
-.card p{margin:.6rem 0 0;color:var(--muted);font-size:.95rem}
+/* drivers */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{padding:1.5rem}
+.card p{margin:.6rem 0 0;color:var(--text-dim);font-size:.95rem}
 .card code{font-size:.82em}
+/* sécurité */
 .checks{display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1.6rem;list-style:none;padding:0;margin:0}
-.checks li{position:relative;padding-left:1.8rem;color:var(--muted)}
+.checks li{position:relative;padding-left:1.8rem;color:var(--text-dim)}
 .checks li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
-details{border-bottom:1px solid var(--line);padding:1.05rem 0}
-summary{cursor:pointer;font-weight:600;font-size:1.02rem}
-details p{color:var(--muted);margin:.6rem 0 0}
-.band{border:1px solid var(--line);border-radius:24px;background:radial-gradient(60rem 20rem at 50% 0%,color-mix(in srgb,var(--accent) 18%,transparent),transparent),var(--s1);padding:3rem 2rem;text-align:center;margin:1rem 0 2rem}
+/* faq */
+details{border-bottom:1px solid var(--border);padding:1.05rem 0}
+details:first-of-type{border-top:1px solid var(--border)}
+summary{display:flex;justify-content:space-between;gap:1rem;cursor:pointer;font-weight:700;font-size:1.02rem;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--text-faint);font-weight:500}
+details[open] summary::after{content:"−"}
+details p{color:var(--text-dim);margin:.6rem 0 0}
+/* CTA final */
+.final-wrap{padding:0}
+.band{text-align:center;margin:2rem 0 4rem;padding:4.5rem 1.5rem;border-radius:28px;background:radial-gradient(620px 260px at 50% 0,var(--glow),transparent 70%),var(--surface);box-shadow:inset 0 0 0 1px var(--border)}
 .band h2{max-width:20ch;margin:0 auto .8rem}
-.band p{max-width:56ch;margin:0 auto 1.6rem;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.9rem}
+.band p{max-width:56ch;margin:0 auto 1.6rem;color:var(--text-dim)}
+/* pied */
+footer{border-top:1px solid var(--border);padding:2rem 0;color:var(--text-faint);font-size:.9rem}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
-footer nav{gap:1rem}
-@media(max-width:860px){nav .hide{display:none}.steps,.split,.grid3{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
-@media(max-width:560px){.checks{grid-template-columns:1fr}.hero{padding-top:3rem}}
+footer nav{display:flex;gap:1.2rem;flex-wrap:wrap}
+footer nav a{text-decoration:none}
+footer nav a:hover{color:var(--text)}
+/* animations */
+@keyframes rise{from{opacity:0;transform:translateY(24px);filter:blur(8px)}}
+.hero>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards}
+.hero>:nth-child(2){animation-delay:.08s}.hero>:nth-child(3){animation-delay:.16s}.hero>:nth-child(4){animation-delay:.24s}.hero>:nth-child(5){animation-delay:.32s}
+.hero .frame{animation:rise 1.2s .45s cubic-bezier(.2,.7,.2,1) backwards,float 8s 1.8s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+/* responsive */
+@media(max-width:980px){header nav a.hide{display:none}}
+@media(max-width:860px){header nav a.hide-sm{display:none}.steps,.split,.grid3{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--border)}}
+@media(max-width:560px){.checks{grid-template-columns:1fr}.hero{padding-top:3rem}.brand-sub{display:none}.brand{letter-spacing:.08em}header nav a:not(.pill){padding:0 8px;font-size:11px}.pill{padding:.3rem .6rem;font-size:12px}.lang label{padding:.25rem .5rem;font-size:12px}.band{padding:3rem 1.2rem}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body id="top">
-<div class="aurora" aria-hidden="true"><i></i><i></i></div>
 <a class="skip" href="#main"><span class="i18n-fr" lang="fr">Aller au contenu</span><span class="i18n-en" lang="en">Skip to content</span></a>
 
 <header><div class="wrap">
-  <a class="brand" href="#top"><img src="assets/quark.png" alt="" width="30" height="30">Sites Quark</a>
+  <a class="brand" href="https://matheotaku4.github.io/Quark/"><img src="assets/quark.png" alt="" width="24" height="24">Quark<span class="brand-sub">Extension</span></a>
   <nav aria-label="Navigation">
     <a class="hide" href="#how"><span class="i18n-fr" lang="fr">Installer</span><span class="i18n-en" lang="en">Install</span></a>
     <a class="hide" href="#sites"><span class="i18n-fr" lang="fr">Sites</span><span class="i18n-en" lang="en">Sites</span></a>
     <a class="hide" href="#manifest"><span class="i18n-fr" lang="fr">Manifeste</span><span class="i18n-en" lang="en">Manifest</span></a>
     <a class="hide" href="#drivers"><span class="i18n-fr" lang="fr">Drivers</span><span class="i18n-en" lang="en">Drivers</span></a>
-    <a class="hide" href="https://matheotaku4.github.io/Quark/">Quark ↗</a>
+    <a class="hide-sm" href="https://github.com/Matheotaku4/Quark/wiki">Wiki</a>
+    <a class="hide-sm on" href="https://matheotaku4.github.io/Quark-sites-extension/" aria-current="page"><span class="i18n-fr" lang="fr">Extension</span><span class="i18n-en" lang="en">Extension</span></a>
     <span class="lang" role="group" aria-label="Langue / Language">
       <input class="lang-radio" type="radio" name="lang" id="lang-fr" checked>
       <input class="lang-radio" type="radio" name="lang" id="lang-en">
@@ -146,7 +184,7 @@ footer nav{gap:1rem}
   <div class="wrap">
     <div class="hero">
       <div class="i18n-fr" lang="fr">
-        <p class="eyebrow">Extension officielle · Quark · JSON</p>
+        <a class="badge" href="https://github.com/Matheotaku4/Quark"><b>Quark</b> Extension officielle · JSON</a>
         <h1>La recherche de sites. <span>En une extension.</span></h1>
         <p class="lead">Réactive les huit sites de recherche de Quark avec un seul fichier JSON. Aucun code, aucun compte, aucune télémétrie : Quark lit le manifeste et s'arrête là.</p>
         <div class="cta">
@@ -156,7 +194,7 @@ footer nav{gap:1rem}
         <p class="fine">Gratuit · open source · licence MIT · schemaVersion 1</p>
       </div>
       <div class="i18n-en" lang="en">
-        <p class="eyebrow">Official extension · Quark · JSON</p>
+        <a class="badge" href="https://github.com/Matheotaku4/Quark"><b>Quark</b> Official extension · JSON</a>
         <h1>Site search. <span>As one extension.</span></h1>
         <p class="lead">Restore Quark's eight search sites with a single JSON file. No code, no account, no telemetry: Quark reads the manifest and nothing else.</p>
         <div class="cta">
@@ -166,10 +204,10 @@ footer nav{gap:1rem}
         <p class="fine">Free · open source · MIT licence · schemaVersion 1</p>
       </div>
       <div class="frame">
-        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="i18n-fr" lang="fr"><img src="assets/site-search-fr.png" alt="Recherche multi-sites dans Quark, résultats groupés par site" width="1360" height="860"></div>
         <div class="i18n-en" lang="en"><img src="assets/site-search-en.png" alt="Multi-site search in Quark, results grouped by site" width="1360" height="860"></div>
       </div>
+      <p class="frame-note"><span class="i18n-fr" lang="fr">Capture de l'interface Quark · Arkona s'ajoute à la liste.</span><span class="i18n-en" lang="en">Quark UI capture · Arkona is added to the list.</span></p>
     </div>
 
     <div class="facts">
@@ -418,11 +456,11 @@ footer nav{gap:1rem}
       </div>
     </section>
 
-    <section>
+    <section class="final-wrap">
       <div class="band">
         <div class="i18n-fr" lang="fr">
           <p class="eyebrow">Quark</p>
-          <h2>Vos jeux. Un seul lanceur.</h2>
+          <h2>Prêt à lancer ?</h2>
           <p>Cette extension ne fait qu'une chose : rendre à Quark sa recherche multi-sites. Le reste — bibliothèque, Proton, sauvegardes, succès — est dans Quark.</p>
           <div class="cta">
             <a class="btn p" href="https://matheotaku4.github.io/Quark/">Visiter le site de Quark ↗</a>
@@ -431,7 +469,7 @@ footer nav{gap:1rem}
         </div>
         <div class="i18n-en" lang="en">
           <p class="eyebrow">Quark</p>
-          <h2>Your games. One quiet launcher.</h2>
+          <h2>Ready to launch?</h2>
           <p>This extension does one thing: give Quark its multi-site search back. The rest — library, Proton, saves, achievements — lives in Quark.</p>
           <div class="cta">
             <a class="btn p" href="https://matheotaku4.github.io/Quark/">Visit the Quark site ↗</a>
@@ -444,13 +482,13 @@ footer nav{gap:1rem}
 </main>
 
 <footer><div class="wrap">
-  <span>Sites Quark · MIT · JSON</span>
+  <span>Quark · Extension · MIT · JSON</span>
   <nav aria-label="Liens Quark">
-    <a href="https://github.com/Matheotaku4/Quark-sites-extension"><span class="i18n-fr" lang="fr">Source</span><span class="i18n-en" lang="en">Source</span></a>
     <a href="https://matheotaku4.github.io/Quark/"><span class="i18n-fr" lang="fr">Site Quark</span><span class="i18n-en" lang="en">Quark site</span></a>
-    <a href="https://github.com/Matheotaku4/Quark/wiki"><span class="i18n-fr" lang="fr">Wiki</span><span class="i18n-en" lang="en">Wiki</span></a>
     <a href="https://github.com/Matheotaku4/Quark/releases"><span class="i18n-fr" lang="fr">Releases</span><span class="i18n-en" lang="en">Releases</span></a>
+    <a href="https://github.com/Matheotaku4/Quark/wiki"><span class="i18n-fr" lang="fr">Wiki</span><span class="i18n-en" lang="en">Wiki</span></a>
     <a href="https://github.com/Matheotaku4/Quark/tree/main/docs/extensions"><span class="i18n-fr" lang="fr">Docs</span><span class="i18n-en" lang="en">Docs</span></a>
+    <a href="https://github.com/Matheotaku4/Quark-sites-extension">GitHub</a>
   </nav>
 </div></footer>
 </body>
