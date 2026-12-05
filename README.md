@@ -91,7 +91,7 @@ correspondances partielles.
 ├── quark-sites.json            # le manifeste, seule donnée lue par Quark
 ├── README.md                   # ce fichier
 ├── site/                       # page GitHub Pages (documentation statique)
-│   ├── index.html
+│   ├── index.html              # page de l'extension, design du site Quark
 │   └── assets/                 # icône, polices Archivo (OFL), captures
 └── .github/workflows/pages.yml # publication de site/ sur GitHub Pages
 ```
@@ -212,13 +212,10 @@ La page de l'extension est publiée depuis `site/` par
 - **Page :** <https://matheotaku4.github.io/Quark-sites-extension/>
 - **Site de Quark :** <https://matheotaku4.github.io/Quark/>
 
-Elle renvoie vers le site, le wiki, les releases et le dépôt de Quark. Pour
-ajouter le lien inverse depuis la navigation du site de Quark, place ceci dans
-`site/index.html` du dépôt Quark, à côté du lien Wiki :
-
-```html
-<a class="hide" href="https://matheotaku4.github.io/Quark-sites-extension/">Extension</a>
-```
+Elle reprend l'en-tête, les tokens AMOLED, les boutons et le pied de page du
+site de Quark. Le logo **Quark** renvoie au site principal et l'onglet
+**Extension** est actif. Le site de Quark pointe vers cette page depuis sa
+navigation (`Extension`) et son pied de page.
 
 GitHub Pages doit être activé avec la source **GitHub Actions** dans les
 réglages du dépôt (`Settings → Pages → Build and deployment → Source`).
