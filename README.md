@@ -10,7 +10,7 @@ ZeiGames.
   <a href="https://matheotaku4.github.io/Quark/">Site de Quark</a> ·
   <a href="https://github.com/Matheotaku4/Quark/wiki">Documentation</a> ·
   <a href="https://github.com/Matheotaku4/Quark/releases">Télécharger Quark</a> ·
-  <a href="https://matheotaku4.github.io/Quark-sites-extension/">Page de l'extension</a>
+  <a href="https://matheotaku4.github.io/Quark/extension/">Page de l'extension</a>
 </p>
 
 `MIT` · `schemaVersion 1` · `8 sites` · `0 code exécuté`
@@ -90,8 +90,8 @@ correspondances partielles.
 .
 ├── quark-sites.json            # le manifeste, seule donnée lue par Quark
 ├── README.md                   # ce fichier
-├── site/                       # page GitHub Pages (documentation statique)
-│   ├── index.html
+├── site/                       # redirection vers le sous-site Quark
+│   ├── index.html              # redirige vers /Quark/extension/
 │   └── assets/                 # icône, polices Archivo (OFL), captures
 └── .github/workflows/pages.yml # publication de site/ sur GitHub Pages
 ```
@@ -206,16 +206,20 @@ alors un driver dédié dans Quark.
 
 ## Page GitHub Pages
 
-La page de l'extension est publiée depuis `site/` par
-`.github/workflows/pages.yml` :
+La page de l'extension vit maintenant dans le site de Quark, publié depuis
+`site/` du dépôt Quark :
 
-- **Page :** <https://matheotaku4.github.io/Quark-sites-extension/>
+- **Page :** <https://matheotaku4.github.io/Quark/extension/>
 - **Site de Quark :** <https://matheotaku4.github.io/Quark/>
 
-La page reprend l'en-tête, les tokens AMOLED, les boutons et le pied de page du
+Elle reprend l'en-tête, les tokens AMOLED, les boutons et le pied de page du
 site de Quark. Le logo **Quark** renvoie au site principal et l'onglet
-**Extension** est actif. Le site de Quark pointe déjà vers cette page depuis sa
+**Extension** est actif. Le site de Quark pointe vers cette page depuis sa
 navigation (`Extension`) et son pied de page.
+
+Ce dépôt garde le manifeste et redirige son ancienne URL
+<https://matheotaku4.github.io/Quark-sites-extension/> vers le sous-site
+(`site/index.html`, publié par `.github/workflows/pages.yml`).
 
 GitHub Pages doit être activé avec la source **GitHub Actions** dans les
 réglages du dépôt (`Settings → Pages → Build and deployment → Source`).
