@@ -26,37 +26,22 @@ ajoute Arkona avec le driver générique `json`.
 Quark ne lit que du JSON ; la page GitHub Pages de ce dépôt n'est qu'une
 documentation et n'est jamais chargée par l'application.
 
-Sans URL configurée dans `settings.extension_sources`, aucune recherche n'est
+Sans extension ajoutée dans **Réglages → Extensions**, aucune recherche n'est
 envoyée et aucune requête réseau n'est faite.
 
 ## Installation en 30 secondes
 
-1. Copie l'URL brute du manifeste :
+Colle l'URL brute du manifeste dans **Réglages → Extensions** de Quark, puis
+clique sur **Ajouter** :
 
-   ```text
-   https://raw.githubusercontent.com/Matheotaku4/Quark-sites-extension/main/quark-sites.json
-   ```
+```text
+https://raw.githubusercontent.com/Matheotaku4/Quark-sites-extension/main/quark-sites.json
+```
 
-2. Ouvre `~/.config/quark/config.json` et ajoute cette URL au tableau
-   `settings.extension_sources` :
-
-   ```json
-   {
-     "settings": {
-       "extension_sources": [
-         "https://raw.githubusercontent.com/Matheotaku4/Quark-sites-extension/main/quark-sites.json"
-       ]
-     }
-   }
-   ```
-
-3. Redémarre Quark. Ouvre une fiche de jeu puis le bouton des sites de
-   téléchargement : les résultats sont groupés sous GameBounty, AnkerGames,
-   AstralGames, Kryoto, Online-Fix, scene.cat, Arkona et ZeiGames.
-
-Quark met le manifeste en cache dans `~/.config/quark/extensions.json`. Pour
-forcer une relecture, supprime ce fichier puis redémarre Quark. Pour désactiver
-l'extension, retire l'URL de `settings.extension_sources` et redémarre.
+Les huit sites apparaissent dans la recherche multi-sites, groupés sous
+GameBounty, AnkerGames, AstralGames, Kryoto, Online-Fix, scene.cat, Arkona et
+ZeiGames. Le même onglet permet d'actualiser ou de retirer l'extension. Aucun
+fichier de configuration n'est à modifier.
 
 ## Les huit sites
 
@@ -202,7 +187,7 @@ alors un driver dédié dans Quark.
 | `hôte local ou privé interdit` | `localhost`, `127.0.0.1`, `192.168.x.x` |
 | `site en double` | deux sites avec le même `id` |
 | `driver inconnu` | nom de driver absent de la liste |
-| aucun résultat | URL absente de `settings.extension_sources`, ou cache vide |
+| aucun résultat | extension absente de **Réglages → Extensions**, ou cache vide |
 
 ## Page GitHub Pages
 
