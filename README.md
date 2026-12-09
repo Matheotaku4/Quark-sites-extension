@@ -212,8 +212,8 @@ La page de l'extension est publiée depuis `site/` par
 - **Page :** <https://matheotaku4.github.io/Quark-sites-extension/>
 - **Site de Quark :** <https://matheotaku4.github.io/Quark/>
 
-Elle reprend l'en-tête, les tokens AMOLED, les boutons et le pied de page du
-site de Quark. Le logo **Quark** renvoie au site principal et l'onglet
+Elle reprend l'en-tête, le nouveau design sombre, les boutons et le pied de
+page du site de Quark. Le logo **Quark** renvoie au site principal et l'onglet
 **Extension** est actif. Le site de Quark pointe vers cette page depuis sa
 navigation (`Extension`) et son pied de page.
 
