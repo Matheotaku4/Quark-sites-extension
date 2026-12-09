@@ -181,36 +181,14 @@ html:has(#lang-en:checked) .i18n-fr{display:none!important}
 
   <section id="install" class="section">
     <div class="i18n-fr" lang="fr">
-      <div class="section-head"><span class="section-no">01</span><div><p class="section-kicker">Démarrage</p><h2>Trois étapes, aucun installeur.</h2><p class="section-sub">Ajoute l'URL brute du manifeste à la configuration de Quark, puis redémarre l'application.</p></div></div>
-      <div class="features">
-        <article class="feature"><span class="feature-no">01</span><div><h3>Copie l'URL brute</h3><p>Le manifeste est un simple fichier JSON servi par GitHub.</p></div></article>
-        <article class="feature"><span class="feature-no">02</span><div><h3>Ajoute-la à ta configuration</h3><p>Édite <code>~/.config/quark/config.json</code> et complète <code>settings.extension_sources</code>.</p></div></article>
-        <article class="feature"><span class="feature-no">03</span><div><h3>Redémarre Quark</h3><p>Ouvre une fiche de jeu puis les sites de téléchargement : les résultats apparaissent, groupés par site.</p></div></article>
-      </div>
-      <div class="term"><div class="bar"><span>quark-sites.json</span></div><pre><code>{
-  "settings": {
-    "extension_sources": [
-      "https://raw.githubusercontent.com/Matheotaku4/Quark-sites-extension/main/quark-sites.json"
-    ]
-  }
-}</code></pre></div>
-      <p class="meta">Le manifeste est mis en cache dans <code>~/.config/quark/extensions.json</code>. Supprime ce fichier puis redémarre pour forcer une relecture.</p>
+      <div class="section-head"><span class="section-no">01</span><div><p class="section-kicker">Démarrage</p><h2>Une URL, rien d'autre.</h2><p class="section-sub">Colle l'URL brute dans Quark : aucun fichier de configuration à modifier.</p></div></div>
+      <div class="term"><div class="bar"><span>URL</span></div><pre><code>https://raw.githubusercontent.com/Matheotaku4/Quark-sites-extension/main/quark-sites.json</code></pre></div>
+      <p class="meta">Dans Quark : <strong>Réglages → Extensions</strong> → colle l'URL → <strong>Ajouter</strong>.</p>
     </div>
     <div class="i18n-en" lang="en">
-      <div class="section-head"><span class="section-no">01</span><div><p class="section-kicker">Getting started</p><h2>Three steps, no installer.</h2><p class="section-sub">Add the manifest's raw URL to Quark's configuration, then restart the app.</p></div></div>
-      <div class="features">
-        <article class="feature"><span class="feature-no">01</span><div><h3>Copy the raw URL</h3><p>The manifest is a plain JSON file served by GitHub.</p></div></article>
-        <article class="feature"><span class="feature-no">02</span><div><h3>Add it to your config</h3><p>Edit <code>~/.config/quark/config.json</code> and fill in <code>settings.extension_sources</code>.</p></div></article>
-        <article class="feature"><span class="feature-no">03</span><div><h3>Restart Quark</h3><p>Open a game page and the download-sites button: the results appear, grouped by site.</p></div></article>
-      </div>
-      <div class="term"><div class="bar"><span>quark-sites.json</span></div><pre><code>{
-  "settings": {
-    "extension_sources": [
-      "https://raw.githubusercontent.com/Matheotaku4/Quark-sites-extension/main/quark-sites.json"
-    ]
-  }
-}</code></pre></div>
-      <p class="meta">The manifest is cached in <code>~/.config/quark/extensions.json</code>. Delete that file and restart to force a refresh.</p>
+      <div class="section-head"><span class="section-no">01</span><div><p class="section-kicker">Getting started</p><h2>One URL, nothing else.</h2><p class="section-sub">Paste the raw URL into Quark: no configuration file to change.</p></div></div>
+      <div class="term"><div class="bar"><span>URL</span></div><pre><code>https://raw.githubusercontent.com/Matheotaku4/Quark-sites-extension/main/quark-sites.json</code></pre></div>
+      <p class="meta">In Quark: <strong>Settings → Extensions</strong> → paste the URL → <strong>Add</strong>.</p>
     </div>
   </section>
 
@@ -310,16 +288,16 @@ html:has(#lang-en:checked) .i18n-fr{display:none!important}
   <section id="faq" class="section faq">
     <div class="i18n-fr" lang="fr">
       <div class="section-head"><span class="section-no">06</span><div><p class="section-kicker">FAQ</p><h2>Questions courtes.</h2></div></div>
-      <details><summary>Où se trouve la configuration ?</summary><p>Dans <code>~/.config/quark/config.json</code>, section <code>settings.extension_sources</code>.</p></details>
-      <details><summary>Comment forcer une mise à jour ?</summary><p>Supprime <code>~/.config/quark/extensions.json</code> et redémarre Quark.</p></details>
-      <details><summary>Comment désactiver l'extension ?</summary><p>Retire l'URL de <code>settings.extension_sources</code> et redémarre. Aucune recherche ne sera plus envoyée.</p></details>
+      <details><summary>Où ajouter l'extension ?</summary><p>Dans Quark : <strong>Réglages → Extensions</strong>.</p></details>
+      <details><summary>Comment forcer une mise à jour ?</summary><p>Dans <strong>Réglages → Extensions</strong>, clique sur <strong>Actualiser</strong> à côté de l'extension.</p></details>
+      <details><summary>Comment désactiver l'extension ?</summary><p>Dans <strong>Réglages → Extensions</strong>, clique sur <strong>Retirer</strong>. Aucune recherche ne sera plus envoyée.</p></details>
       <details><summary>Quark exécute-t-il cette page ?</summary><p>Non. Quark ne lit que <code>quark-sites.json</code>. Cette page est une documentation statique, sans JavaScript.</p></details>
     </div>
     <div class="i18n-en" lang="en">
       <div class="section-head"><span class="section-no">06</span><div><p class="section-kicker">FAQ</p><h2>Short questions.</h2></div></div>
-      <details><summary>Where is the configuration?</summary><p>In <code>~/.config/quark/config.json</code>, under <code>settings.extension_sources</code>.</p></details>
-      <details><summary>How do I force a refresh?</summary><p>Delete <code>~/.config/quark/extensions.json</code> and restart Quark.</p></details>
-      <details><summary>How do I disable the extension?</summary><p>Remove the URL from <code>settings.extension_sources</code> and restart. No search will be sent anymore.</p></details>
+      <details><summary>Where do I add the extension?</summary><p>In Quark: <strong>Settings → Extensions</strong>.</p></details>
+      <details><summary>How do I force a refresh?</summary><p>In <strong>Settings → Extensions</strong>, click <strong>Refresh</strong> next to the extension.</p></details>
+      <details><summary>How do I disable the extension?</summary><p>In <strong>Settings → Extensions</strong>, click <strong>Remove</strong>. No search will be sent anymore.</p></details>
       <details><summary>Does Quark run this page?</summary><p>No. Quark only reads <code>quark-sites.json</code>. This page is static documentation, with no JavaScript.</p></details>
     </div>
   </section>
