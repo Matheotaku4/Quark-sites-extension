@@ -1,10 +1,10 @@
 # Sites Quark — extension de recherche pour Quark
 
 **Extension officielle de [Quark](https://github.com/Matheotaku4/Quark).** Un
-seul fichier JSON, sans code exécutable, qui réactive la recherche sur les sept
-sites fournis avec Quark et ajoute **Arkona** via le driver `json` :
-GameBounty, AnkerGames, AstralGames, Kryoto, Online-Fix, scene.cat, Arkona et
-ZeiGames.
+seul fichier JSON, sans code exécutable, qui réactive la recherche sur les huit
+sites : cinq adaptateurs intégrés, des drivers **JSON** pour GameBounty et
+AnkerGames, et **Arkona** — GameBounty, AnkerGames, AstralGames, Kryoto,
+Online-Fix, scene.cat, Arkona et ZeiGames.
 
 <p>
   <a href="https://matheotaku4.github.io/Quark/">Site de Quark</a> ·
@@ -21,8 +21,9 @@ ZeiGames.
 
 Depuis Quark 2.1, la recherche de sites est **désactivée par défaut** : Quark ne
 contacte aucun site de téléchargement tant qu'aucune extension n'est installée.
-Ce dépôt fournit le manifeste qui réactive les sept adaptateurs historiques et
-ajoute Arkona avec le driver générique `json`.
+Ce dépôt fournit le manifeste qui réactive les huit sites, avec des drivers
+`json` pour GameBounty et AnkerGames (leurs API refusent le client par défaut)
+et Arkona.
 Quark ne lit que du JSON ; la page GitHub Pages de ce dépôt n'est qu'une
 documentation et n'est jamais chargée par l'application.
 
@@ -47,8 +48,8 @@ fichier de configuration n'est à modifier.
 
 | Identifiant | Site | Hôte | Driver |
 | --- | --- | --- | --- |
-| `gamebounty` | GameBounty | `gamebounty.st` | `gamebounty` |
-| `ankergames` | AnkerGames | `ankergames.net` | `ankergames` |
+| `gamebounty` | GameBounty | `gamebounty.st` | `json` |
+| `ankergames` | AnkerGames | `ankergames.net` | `json` |
 | `astralgames` | AstralGames | `astralgames.net` | `astralgames` |
 | `kryoto` | Kryoto | `kryo.to` | `kryoto` |
 | `onlinefix` | Online-Fix | `online-fix.me` | `onlinefix` |
@@ -56,9 +57,13 @@ fichier de configuration n'est à modifier.
 | `arkona` | Arkona | `arkona.dev` | `json` |
 | `zeigames` | ZeiGames | `zeigames.com` | `zeigames` |
 
-Les identifiants des sept adaptateurs intégrés sont imposés par Quark : ne les
-renomme pas. `arkona` utilise le driver générique `json` et peut être modifié
-sans toucher au code de Quark.
+GameBounty et AnkerGames utilisent le driver `json` avec un `User-Agent`
+navigateur (et `Origin`/`Referer` pour AnkerGames), car leurs API refusent le
+client HTTP par défaut de Quark.
+
+Les identifiants des adaptateurs intégrés sont imposés par Quark : ne les
+renomme pas. `arkona`, `gamebounty` et `ankergames` utilisent le driver
+générique `json` et peuvent être modifiés sans toucher au code de Quark.
 
 ### Arkona
 
@@ -88,16 +93,16 @@ correspondances partielles.
   "schemaVersion": 1,
   "id": "quark-sites",
   "name": "Sites Quark",
-  "version": "1.1.0",
-  "description": "Huit sites de recherche pour Quark : les sept adaptateurs d'origine et Arkona.",
+  "version": "1.2.0",
+  "description": "Huit sites de recherche pour Quark, avec des drivers intégrés et JSON.",
   "homepage": "https://github.com/Matheotaku4/Quark",
   "sites": [
     {
-      "id": "gamebounty",
-      "label": "GameBounty",
-      "host": "gamebounty.st",
-      "searchUrl": "https://gamebounty.st/search?q={query}",
-      "driver": "gamebounty"
+      "id": "astralgames",
+      "label": "AstralGames",
+      "host": "astralgames.net",
+      "searchUrl": "https://astralgames.net/search?q={query}",
+      "driver": "astralgames"
     }
   ]
 }
@@ -120,12 +125,15 @@ agent IA sont dans
 
 ## Drivers
 
-- **Intégrés** : `gamebounty`, `ankergames`, `astralgames`, `kryoto`,
-  `onlinefix`, `zeigames`, `scenecat`. Aucune configuration supplémentaire ;
-  ils réutilisent les adaptateurs écrits dans Quark.
+- **Intégrés** : `astralgames`, `kryoto`, `onlinefix`, `zeigames`,
+  `scenecat`. Aucune configuration supplémentaire ; ils réutilisent les
+  adaptateurs écrits dans Quark.
 - **`json`** : pour une API JSON. Les champs `list`, `title`, `cover` sont des
   chemins à points ; `{slug}` et les autres accolades reprennent le champ
-  correspondant.
+  correspondant. C'est le driver d'Arkona, de GameBounty et d'AnkerGames ;
+  GameBounty et AnkerGames ajoutent un `User-Agent` navigateur (et
+  `Origin`/`Referer` pour AnkerGames), car leurs API refusent le client par
+  défaut.
 - **`html`** : pour une page HTML. Chaque champ accepte `selector`, `attr`,
   `template`, `stripPrefix` et `stripSuffix`. Les URL relatives sont résolues
   par rapport à l'adresse de la requête.
@@ -136,7 +144,7 @@ En-têtes autorisés dans `request.headers` : `Accept`, `Accept-Language`,
 
 ## Ajouter un site
 
-Si le site n'est pas l'un des sept intégrés, utilise le driver `json` ou `html`
+Si le site n'est pas l'un des adaptateurs intégrés, utilise le driver `json` ou `html`
 et conserve les entrées existantes. Exemple de driver HTML :
 
 ```json

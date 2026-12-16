@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "quark-sites",
   "name": "Sites Quark",
-  "version": "1.1.0",
-  "description": "Huit sites de recherche pour Quark : les sept adaptateurs d'origine et Arkona.",
+  "version": "1.2.0",
+  "description": "Huit sites de recherche pour Quark, avec des drivers intégrés et JSON.",
   "homepage": "https://github.com/Matheotaku4/Quark",
   "sites": [
     {
@@ -11,14 +11,56 @@
       "label": "GameBounty",
       "host": "gamebounty.st",
       "searchUrl": "https://gamebounty.st/search?q={query}",
-      "driver": "gamebounty"
+      "driver": "json",
+      "request": {
+        "method": "GET",
+        "url": "https://gamebounty.st/api/v1/search?q={query}",
+        "headers": {
+          "Accept": "application/json",
+          "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        }
+      },
+      "list": "data.results",
+      "title": "title",
+      "url": "https://gamebounty.st/{slug}",
+      "detail": [
+        "{size_human}",
+        "{version}"
+      ],
+      "cover": [
+        "library_capsule",
+        "banner"
+      ],
+      "limit": 8
     },
     {
       "id": "ankergames",
       "label": "AnkerGames",
       "host": "ankergames.net",
       "searchUrl": "https://ankergames.net/search?q={query}",
-      "driver": "ankergames"
+      "driver": "json",
+      "request": {
+        "method": "GET",
+        "url": "https://ankergames.net/api/v1/games?search={query}&limit=8",
+        "headers": {
+          "Accept": "application/json",
+          "Origin": "https://ankergames.net",
+          "Referer": "https://ankergames.net/search",
+          "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+        }
+      },
+      "list": "data",
+      "title": "title",
+      "url": "https://ankergames.net/game/{slug}",
+      "detail": [
+        "{size_gb}",
+        "{version.label}"
+      ],
+      "cover": [
+        "cover",
+        "poster"
+      ],
+      "limit": 8
     },
     {
       "id": "astralgames",
