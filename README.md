@@ -2,9 +2,9 @@
 
 **Extension officielle de [Quark](https://github.com/Matheotaku4/Quark).** Un
 seul fichier JSON, sans code exécutable, qui réactive la recherche sur les huit
-sites : cinq adaptateurs intégrés, des drivers **JSON** pour GameBounty et
-AnkerGames, et **Arkona** — GameBounty, AnkerGames, AstralGames, Kryoto,
-Online-Fix, scene.cat, Arkona et ZeiGames.
+sites : GameBounty, AnkerGames, AstralGames, Kryoto, Online-Fix, scene.cat,
+Arkona et ZeiGames. Tous sont décrits par les trois drivers génériques `json`,
+`html` et `flow` : le launcher ne contient plus aucun code propre à un site.
 
 <p>
   <a href="https://matheotaku4.github.io/Quark/">Site de Quark</a> ·
@@ -21,11 +21,14 @@ Online-Fix, scene.cat, Arkona et ZeiGames.
 
 Depuis Quark 2.1, la recherche de sites est **désactivée par défaut** : Quark ne
 contacte aucun site de téléchargement tant qu'aucune extension n'est installée.
-Ce dépôt fournit le manifeste qui réactive les huit sites, avec des drivers
-`json` pour GameBounty et AnkerGames (leurs API refusent le client par défaut)
-et Arkona.
-Quark ne lit que du JSON ; la page GitHub Pages de ce dépôt n'est qu'une
-documentation et n'est jamais chargée par l'application.
+Ce dépôt fournit le manifeste qui réactive les huit sites. Chaque site y est
+entièrement décrit : requêtes, en-têtes navigateur, sélecteurs, étapes
+multi-appels et cache. Un correctif de site se fait dans ce dépôt, puis par une
+actualisation de l'extension dans Quark — sans mise à jour du launcher.
+
+La version **2.0.0** du manifeste utilise le driver `flow`, disponible à partir
+de **Quark 3.5.0**. Pour Quark 3.4.x, utilisez la version 1.2.0 du fichier dans
+l'historique Git du dépôt.
 
 Sans extension ajoutée dans **Réglages → Extensions**, aucune recherche n'est
 envoyée et aucune requête réseau n'est faite.
@@ -49,30 +52,40 @@ fichier de configuration n'est à modifier.
 | Identifiant | Site | Hôte | Driver |
 | --- | --- | --- | --- |
 | `gamebounty` | GameBounty | `gamebounty.st` | `json` |
-| `ankergames` | AnkerGames | `ankergames.net` | `json` |
-| `astralgames` | AstralGames | `astralgames.net` | `astralgames` |
-| `kryoto` | Kryoto | `kryo.to` | `kryoto` |
-| `onlinefix` | Online-Fix | `online-fix.me` | `onlinefix` |
-| `scenecat` | scene.cat | `scene.cat` | `scenecat` |
+| `ankergames` | AnkerGames | `ankergames.net` | `flow` |
+| `astralgames` | AstralGames | `astralgames.net` | `flow` |
+| `kryoto` | Kryoto | `kryo.to` | `json` |
+| `onlinefix` | Online-Fix | `online-fix.me` | `html` |
+| `scenecat` | scene.cat | `scene.cat` | `html` |
 | `arkona` | Arkona | `arkona.dev` | `json` |
-| `zeigames` | ZeiGames | `zeigames.com` | `zeigames` |
+| `zeigames` | ZeiGames | `zeigames.com` | `html` |
 
-GameBounty et AnkerGames utilisent le driver `json` avec un `User-Agent`
-navigateur (et `Origin`/`Referer` pour AnkerGames), car leurs API refusent le
-client HTTP par défaut de Quark.
+Aucun identifiant n'est imposé par Quark : chaque entrée est indépendante et
+peut être corrigée ou renommée dans ce manifeste.
 
-Les identifiants des adaptateurs intégrés sont imposés par Quark : ne les
-renomme pas. `arkona`, `gamebounty` et `ankergames` utilisent le driver
-générique `json` et peuvent être modifiés sans toucher au code de Quark.
+### Détail par site
 
-### Arkona
-
-Arkona expose une API JSON publique. L'entrée interroge
-`https://arkona.dev/api/v1/releases?q={query}&limit=20`, lit le tableau
-`releases`, affiche `name` comme titre, `source` et `group` comme détail, et
-ouvre `https://arkona.dev/release/{name}`. La limite est fixée à 20 pour laisser
-passer les résultats exacts que la recherche du site classe parfois après des
-correspondances partielles.
+- **GameBounty** (`json`) : API `/api/v1/search` avec `User-Agent` navigateur.
+- **Kryoto** (`json`) : API `/api/games/search`, détail `developer` et `year`.
+- **Arkona** (`json`) : API `/api/v1/releases`, limite 20 pour laisser passer
+  les résultats exacts classés après des correspondances partielles.
+- **AnkerGames** (`flow`) : API `/api/v1/games` avec `User-Agent`, `Origin` et
+  `Referer`. Quand la recherche complète ne renvoie rien (apostrophe droite ou
+  courbe selon les titres), le flux relance avec le premier mot
+  (`{queryWordUrl}`) et laisse le filtre de pertinence garder le bon jeu.
+- **AstralGames** (`flow`) : la recherche est une action serveur Next.js. Le
+  flux lit l'identifiant d'action dans la page ou les chunks JavaScript, l'envoie
+  en POST (`text/x-component`), lit la réponse en lignes JSON (`1:`) et garde
+  l'action en cache. Si le site répond 404 ou sans liste de jeux, l'action est
+  oubliée puis relue ; une réponse 200 avec `"games": []` est un résultat vide
+  normal.
+- **Online-Fix** (`html`) : articles `div.article.clr`, réponse en
+  `windows-1251`.
+- **scene.cat** (`html`) : lignes `div.release-row`, taille en octets formatée
+  (`format: "bytes"`), et message clair si le site affiche une vérification
+  Cloudflare.
+- **ZeiGames** (`html`) : liens `a[data-linktype="link"]`, limite 20 pour ne pas
+  couper les résultats placés en fin de page.
 
 ## Contenu du dépôt
 
@@ -93,16 +106,52 @@ correspondances partielles.
   "schemaVersion": 1,
   "id": "quark-sites",
   "name": "Sites Quark",
-  "version": "1.2.0",
-  "description": "Huit sites de recherche pour Quark, avec des drivers intégrés et JSON.",
+  "version": "2.0.0",
+  "description": "Huit sites de recherche pour Quark, entièrement décrits par des drivers génériques (json, html et flow).",
   "homepage": "https://github.com/Matheotaku4/Quark",
   "sites": [
     {
-      "id": "astralgames",
-      "label": "AstralGames",
-      "host": "astralgames.net",
-      "searchUrl": "https://astralgames.net/search?q={query}",
-      "driver": "astralgames"
+      "id": "ankergames",
+      "label": "AnkerGames",
+      "host": "ankergames.net",
+      "searchUrl": "https://ankergames.net/search?q={query}",
+      "driver": "flow",
+      "steps": [
+        {
+          "type": "request",
+          "url": "https://ankergames.net/api/v1/games?search={queryUrl}&limit=8",
+          "headers": { "Accept": "application/json", "User-Agent": "Mozilla/5.0 ..." },
+          "save": "response",
+          "optional": true
+        },
+        {
+          "type": "extract",
+          "input": "response",
+          "pattern": "\"data\"\\s*:\\s*\\[\\s*\\]",
+          "save": "empty",
+          "optional": true
+        },
+        {
+          "type": "if",
+          "present": "empty",
+          "then": [
+            {
+              "type": "request",
+              "url": "https://ankergames.net/api/v1/games?search={queryWordUrl}&limit=8",
+              "headers": { "Accept": "application/json", "User-Agent": "Mozilla/5.0 ..." },
+              "save": "response",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "parse": {
+        "source": "response",
+        "format": "json",
+        "list": "data",
+        "title": "title",
+        "url": "https://ankergames.net/game/{slug}"
+      }
     }
   ]
 }
@@ -125,59 +174,46 @@ agent IA sont dans
 
 ## Drivers
 
-- **Intégrés** : `astralgames`, `kryoto`, `onlinefix`, `zeigames`,
-  `scenecat`. Aucune configuration supplémentaire ; ils réutilisent les
-  adaptateurs écrits dans Quark.
-- **`json`** : pour une API JSON. Les champs `list`, `title`, `cover` sont des
-  chemins à points ; `{slug}` et les autres accolades reprennent le champ
-  correspondant. C'est le driver d'Arkona, de GameBounty et d'AnkerGames ;
-  GameBounty et AnkerGames ajoutent un `User-Agent` navigateur (et
-  `Origin`/`Referer` pour AnkerGames), car leurs API refusent le client par
-  défaut.
+- **`json`** : pour une API JSON. `list`, `title`, `cover` sont des chemins à
+  points ; `{slug}` et les autres accolades reprennent le champ correspondant.
+  Driver d'Arkona, de GameBounty et de Kryoto.
 - **`html`** : pour une page HTML. Chaque champ accepte `selector`, `attr`,
-  `template`, `stripPrefix` et `stripSuffix`. Les URL relatives sont résolues
-  par rapport à l'adresse de la requête.
+  `template`, `stripPrefix`, `stripSuffix` et `format` (`bytes` pour une taille
+  en octets). Driver d'Online-Fix, de scene.cat et de ZeiGames.
+- **`flow`** : pour un site qui demande plusieurs appels. Les étapes
+  disponibles sont `request`, `extract` (motif `regex`), `find_urls`,
+  `foreach`, `if`, `repeat`, `set`, `unset` et `fail`. La sortie est lue avec
+  `parse` (`format: "json"` ou `"html"`, `lines.prefix` pour les réponses en
+  lignes JSON). Les variables `{queryUrl}`, `{queryJson}`, `{queryWord}`,
+  `{queryWordUrl}` et `{queryWordJson}` sont fournies automatiquement ; `cache`
+  garde une variable en mémoire d'une recherche à l'autre. Driver d'AnkerGames
+  et d'AstralGames.
+
+Champs communs : `limit` (1 à 20), `dedupe` (true par défaut), `encoding`
+(`utf-8` ou `windows-1251`), `blocked` (motifs et message de vérification) et
+`relevance` (`mode: all | any | off`, `aliases`).
 
 En-têtes autorisés dans `request.headers` : `Accept`, `Accept-Language`,
-`Content-Type`, `User-Agent`, `Referer`, `Origin`, `Next-Action`,
-`X-Requested-With`.
-
-## Ajouter un site
-
-Si le site n'est pas l'un des adaptateurs intégrés, utilise le driver `json` ou `html`
-et conserve les entrées existantes. Exemple de driver HTML :
-
-```json
-{
-  "id": "example",
-  "label": "Example",
-  "host": "example.com",
-  "searchUrl": "https://example.com/search?q={query}",
-  "driver": "html",
-  "request": { "method": "GET", "url": "https://example.com/search?q={query}" },
-  "items": "div.result",
-  "title": { "selector": "h2" },
-  "url": { "selector": "a", "attr": "href" },
-  "detail": [{ "selector": ".size" }],
-  "cover": { "selector": "img", "attr": "src" },
-  "limit": 8
-}
-```
+`Cache-Control`, `Content-Type`, `Next-Action`, `Origin`, `Pragma`, `Referer`,
+`Sec-CH-UA`, `Sec-CH-UA-Mobile`, `Sec-CH-UA-Platform`, `Sec-Fetch-Dest`,
+`Sec-Fetch-Mode`, `Sec-Fetch-Site`, `User-Agent`, `X-Requested-With`.
 
 Un manifeste est rejeté en entier si un seul site est invalide.
 
-Les sites dont la recherche s'exécute entièrement dans le navigateur, sans API
-JSON ni résultats rendus côté serveur, ne peuvent pas être ajoutés avec ces deux
-drivers : un manifeste data-only ne peut pas exécuter leur JavaScript. Il faut
-alors un driver dédié dans Quark.
+Un flux ne peut pas exécuter le JavaScript d'un site. Les sites dont la
+recherche s'exécute entièrement dans le navigateur, sans API ni résultats
+rendus côté serveur, ne peuvent pas être ajoutés avec ces drivers.
 
 ## Sécurité et limites
 
 - HTTPS obligatoire, hôte public uniquement (`localhost`, adresses privées et
   `127.0.0.1` interdits).
 - Aucun cookie, aucun `Authorization`, aucun code exécuté.
-- 256 Kio maximum, 64 sites maximum, 8 résultats par site par défaut (20 pour
-  Arkona).
+- 256 Kio maximum, 64 sites maximum, 20 résultats par site au maximum (8 pour la
+  plupart ici, 12 pour AstralGames, 20 pour Arkona et ZeiGames).
+- Un flux compte au plus 64 étapes, 6 niveaux d'imbrication et 8 variables en
+  cache ; les motifs `regex` font 512 caractères au plus.
+- Chaque redirection est revalidée (HTTPS public uniquement).
 - Le réseau n'est utilisé que pour charger un manifeste absent du cache et lors
   d'une recherche demandée.
 - Aucun code exécutable dans le dépôt : ni JavaScript, ni script shell, ni
@@ -190,11 +226,11 @@ alors un driver dédié dans Quark.
 | Symptôme | Cause probable |
 | --- | --- |
 | `HTTP 404` | mauvaise branche, fichier renommé ou dépôt privé |
-| `manifeste illisible` | JSON invalide |
+| `manifeste illisible` | JSON invalide, ou manifeste 2.0.0 lu par Quark 3.4.x |
 | `HTTPS obligatoire` | adresse en `http://` |
 | `hôte local ou privé interdit` | `localhost`, `127.0.0.1`, `192.168.x.x` |
 | `site en double` | deux sites avec le même `id` |
-| `driver inconnu` | nom de driver absent de la liste |
+| `driver inconnu` | nom de driver absent de `json`, `html` ou `flow` |
 | aucun résultat | extension absente de **Réglages → Extensions**, ou cache vide |
 
 ## Page GitHub Pages

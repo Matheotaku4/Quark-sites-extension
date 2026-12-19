@@ -193,17 +193,17 @@ html:has(#lang-en:checked) .i18n-fr{display:none!important}
   </section>
 
   <section id="sites" class="section">
-    <div class="i18n-fr" lang="fr"><div class="section-head"><span class="section-no">02</span><div><p class="section-kicker">Les huit sites</p><h2>Tout ce que Quark fournissait, réuni.</h2><p class="section-sub">Chaque entrée utilise un driver intégré ou le driver générique <code>json</code>. GameBounty et AnkerGames passent par <code>json</code> avec un en-tête navigateur, car leurs API refusent le client par défaut. Les identifiants des adaptateurs intégrés sont imposés par Quark : ne les renomme pas.</p></div></div></div>
-    <div class="i18n-en" lang="en"><div class="section-head"><span class="section-no">02</span><div><p class="section-kicker">The eight sites</p><h2>Everything Quark used to ship, together.</h2><p class="section-sub">Each entry uses a built-in driver or the generic <code>json</code> driver. GameBounty and AnkerGames use <code>json</code> with a browser user-agent because their APIs reject the default client. Quark fixes the built-in identifiers: do not rename them.</p></div></div></div>
+    <div class="i18n-fr" lang="fr"><div class="section-head"><span class="section-no">02</span><div><p class="section-kicker">Les huit sites</p><h2>Tout ce que Quark fournissait, réuni.</h2><p class="section-sub">Chaque entrée est décrite par un driver générique <code>json</code>, <code>html</code> ou <code>flow</code>. Tout est dans le manifeste : un correctif de site s'actualise dans Quark, sans mise à jour du launcher.</p></div></div></div>
+    <div class="i18n-en" lang="en"><div class="section-head"><span class="section-no">02</span><div><p class="section-kicker">The eight sites</p><h2>Everything Quark used to ship, together.</h2><p class="section-sub">Each entry is described by a generic <code>json</code>, <code>html</code> or <code>flow</code> driver. Everything lives in the manifest: a site fix is refreshed inside Quark, with no launcher update.</p></div></div></div>
     <div class="features">
       <article class="feature"><span class="feature-no">01</span><div><h3>GameBounty</h3><p><code>gamebounty.st</code> · <kbd>json</kbd></p></div></article>
-      <article class="feature"><span class="feature-no">02</span><div><h3>AnkerGames</h3><p><code>ankergames.net</code> · <kbd>json</kbd></p></div></article>
-      <article class="feature"><span class="feature-no">03</span><div><h3>AstralGames</h3><p><code>astralgames.net</code> · <kbd>astralgames</kbd></p></div></article>
-      <article class="feature"><span class="feature-no">04</span><div><h3>Kryoto</h3><p><code>kryo.to</code> · <kbd>kryoto</kbd></p></div></article>
-      <article class="feature"><span class="feature-no">05</span><div><h3>Online-Fix</h3><p><code>online-fix.me</code> · <kbd>onlinefix</kbd></p></div></article>
-      <article class="feature"><span class="feature-no">06</span><div><h3>scene.cat</h3><p><code>scene.cat</code> · <kbd>scenecat</kbd></p></div></article>
+      <article class="feature"><span class="feature-no">02</span><div><h3>AnkerGames</h3><p><code>ankergames.net</code> · <kbd>flow</kbd></p></div></article>
+      <article class="feature"><span class="feature-no">03</span><div><h3>AstralGames</h3><p><code>astralgames.net</code> · <kbd>flow</kbd></p></div></article>
+      <article class="feature"><span class="feature-no">04</span><div><h3>Kryoto</h3><p><code>kryo.to</code> · <kbd>json</kbd></p></div></article>
+      <article class="feature"><span class="feature-no">05</span><div><h3>Online-Fix</h3><p><code>online-fix.me</code> · <kbd>html</kbd></p></div></article>
+      <article class="feature"><span class="feature-no">06</span><div><h3>scene.cat</h3><p><code>scene.cat</code> · <kbd>html</kbd></p></div></article>
       <article class="feature"><span class="feature-no">07</span><div><h3>Arkona</h3><p><code>arkona.dev</code> · <kbd>json</kbd></p></div></article>
-      <article class="feature"><span class="feature-no">08</span><div><h3>ZeiGames</h3><p><code>zeigames.com</code> · <kbd>zeigames</kbd></p></div></article>
+      <article class="feature"><span class="feature-no">08</span><div><h3>ZeiGames</h3><p><code>zeigames.com</code> · <kbd>html</kbd></p></div></article>
     </div>
   </section>
 
@@ -224,7 +224,7 @@ html:has(#lang-en:checked) .i18n-fr{display:none!important}
   "schemaVersion": 1,
   "id": "quark-sites",
   "name": "Sites Quark",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "homepage": "https://github.com/Matheotaku4/Quark",
   "sites": [
     {
@@ -232,7 +232,9 @@ html:has(#lang-en:checked) .i18n-fr{display:none!important}
       "label": "AstralGames",
       "host": "astralgames.net",
       "searchUrl": "https://astralgames.net/search?q={query}",
-      "driver": "astralgames"
+      "driver": "flow",
+      "steps": ["..."],
+      "parse": { "format": "json", "list": "games", "title": "name" }
     }
   ]
 }</code></pre></div>
@@ -243,19 +245,19 @@ html:has(#lang-en:checked) .i18n-fr{display:none!important}
 
   <section id="drivers" class="section">
     <div class="i18n-fr" lang="fr">
-      <div class="section-head"><span class="section-no">04</span><div><p class="section-kicker">Drivers</p><h2>Cinq adaptateurs intégrés, trois sites en <code>json</code>.</h2></div></div>
+            <div class="section-head"><span class="section-no">04</span><div><p class="section-kicker">Drivers</p><h2>Trois drivers génériques, aucun adaptateur intégré.</h2></div></div>
       <div class="features">
-        <article class="feature"><span class="feature-no">01</span><div><h3>Intégrés</h3><p><code>astralgames</code> · <code>kryoto</code> · <code>onlinefix</code> · <code>zeigames</code> · <code>scenecat</code>. Aucune configuration supplémentaire.</p></div></article>
-        <article class="feature"><span class="feature-no">02</span><div><h3>json</h3><p>Pour une API JSON. <code>list</code>, <code>title</code>, <code>cover</code> sont des chemins à points ; <code>{slug}</code> reprend le champ correspondant, et les entrées <code>detail</code> acceptent <code>{chemin}</code>. C'est le driver d'Arkona, de GameBounty et d'AnkerGames.</p></div></article>
-        <article class="feature"><span class="feature-no">03</span><div><h3>html</h3><p>Pour une page HTML. Chaque champ accepte <code>selector</code>, <code>attr</code>, <code>template</code>, <code>stripPrefix</code> et <code>stripSuffix</code>.</p></div></article>
+        <article class="feature"><span class="feature-no">01</span><div><h3>json</h3><p>Pour une API JSON. <code>list</code>, <code>title</code>, <code>cover</code> sont des chemins à points ; <code>{slug}</code> reprend le champ correspondant, et les entrées <code>detail</code> acceptent <code>{chemin}</code>. C'est le driver d'Arkona, de GameBounty et de Kryoto.</p></div></article>
+        <article class="feature"><span class="feature-no">02</span><div><h3>html</h3><p>Pour une page HTML. Chaque champ accepte <code>selector</code>, <code>attr</code>, <code>template</code>, <code>stripPrefix</code>, <code>stripSuffix</code> et <code>format</code> (<code>bytes</code> pour une taille). Driver d'Online-Fix, de scene.cat et de ZeiGames.</p></div></article>
+        <article class="feature"><span class="feature-no">03</span><div><h3>flow</h3><p>Pour un site qui demande plusieurs appels : <code>request</code>, <code>extract</code>, <code>find_urls</code>, <code>foreach</code>, <code>if</code>, <code>repeat</code>, <code>set</code>, <code>unset</code> et <code>fail</code>, avec cache et variables <code>{queryWord}</code>. Driver d'AnkerGames et d'AstralGames.</p></div></article>
       </div>
     </div>
     <div class="i18n-en" lang="en">
-      <div class="section-head"><span class="section-no">04</span><div><p class="section-kicker">Drivers</p><h2>Five built-in adapters, three <code>json</code> sites.</h2></div></div>
+            <div class="section-head"><span class="section-no">04</span><div><p class="section-kicker">Drivers</p><h2>Three generic drivers, no built-in adapter.</h2></div></div>
       <div class="features">
-        <article class="feature"><span class="feature-no">01</span><div><h3>Built-in</h3><p><code>astralgames</code> · <code>kryoto</code> · <code>onlinefix</code> · <code>zeigames</code> · <code>scenecat</code>. No extra configuration.</p></div></article>
-        <article class="feature"><span class="feature-no">02</span><div><h3>json</h3><p>For a JSON API. <code>list</code>, <code>title</code> and <code>cover</code> are dot paths; <code>{slug}</code> is replaced by the matching field, and <code>detail</code> entries accept <code>{path}</code>. This is Arkona's, GameBounty's and AnkerGames' driver.</p></div></article>
-        <article class="feature"><span class="feature-no">03</span><div><h3>html</h3><p>For an HTML page. Each field accepts <code>selector</code>, <code>attr</code>, <code>template</code>, <code>stripPrefix</code> and <code>stripSuffix</code>.</p></div></article>
+        <article class="feature"><span class="feature-no">01</span><div><h3>json</h3><p>For a JSON API. <code>list</code>, <code>title</code> and <code>cover</code> are dot paths; <code>{slug}</code> is replaced by the matching field, and <code>detail</code> entries accept <code>{path}</code>. This is Arkona's, GameBounty's and Kryoto's driver.</p></div></article>
+        <article class="feature"><span class="feature-no">02</span><div><h3>html</h3><p>For an HTML page. Each field accepts <code>selector</code>, <code>attr</code>, <code>template</code>, <code>stripPrefix</code>, <code>stripSuffix</code> and <code>format</code> (<code>bytes</code> for a size). Driver of Online-Fix, scene.cat and ZeiGames.</p></div></article>
+        <article class="feature"><span class="feature-no">03</span><div><h3>flow</h3><p>For a multi-step site: <code>request</code>, <code>extract</code>, <code>find_urls</code>, <code>foreach</code>, <code>if</code>, <code>repeat</code>, <code>set</code>, <code>unset</code> and <code>fail</code>, with cache and <code>{queryWord}</code> variables. Driver of AnkerGames and AstralGames.</p></div></article>
       </div>
     </div>
   </section>
